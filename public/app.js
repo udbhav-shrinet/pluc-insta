@@ -57,8 +57,8 @@
         const plucAcc = instaData.accounts?.pluctv || Object.values(instaData.accounts || {})[0] || {};
         state.allPosts = (plucAcc.posts || []).map(p => ({
           ...p,
-          handle: 'pluctv',
-          author: 'Pluc.TV'
+          handle: plucAcc.handle || 'pluctv',
+          author: plucAcc.name || 'Prince Pipe'
         }));
       }
 
@@ -316,7 +316,7 @@
     const audioState = state.selectedAudio;
     const tagState = state.selectedTag || 'None';
 
-    let promptContext = `Current active studio context for Pluc.TV:
+    let promptContext = `Current active studio context for Prince Pipe:
 - Tab: ${tabName.toUpperCase()}
 - Filter Window: ${windowState}
 - Format Filter: ${formatState}
@@ -775,7 +775,7 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
 
       tr.innerHTML = `
         <td class="py-2.5 px-3 font-semibold text-[#09090b]">${escapeHtml(a.title || 'Original Audio')}</td>
-        <td class="py-2.5 px-3 text-[#52525b]">${escapeHtml(a.artist || 'Pluc.TV')}</td>
+        <td class="py-2.5 px-3 text-[#52525b]">${escapeHtml(a.artist || 'Prince Pipe')}</td>
         <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold ${isTrend ? 'bg-rose-50 text-rose-600 border border-rose-200' : 'bg-gray-100 text-[#52525b]'}">${audioTypeLabel}</span></td>
         <td class="py-2.5 px-3 text-right text-[#52525b]">${a.reel_count ? formatNum(a.reel_count) : 'N/A'}</td>
         <td class="py-2.5 px-3 text-right text-[#09090b] font-bold">1 Reel</td>
@@ -1208,7 +1208,7 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
               borderRadius: 3
             },
             {
-              label: 'Pluc Supply Coverage',
+              label: 'Prince Pipe Supply Coverage',
               data: supplyCounts,
               backgroundColor: '#7c3aed',
               borderRadius: 3
