@@ -101,18 +101,25 @@
             <button class="filter-pill format-pill text-[11px] py-0.5 px-2.5" data-format="image">Photos</button>
           </div>
 
-          <!-- Segmentation Filter Pills -->
+          <!-- Audio / Song Filter Pills -->
           <div class="flex items-center space-x-1 ml-2">
-            <button class="filter-pill active tier-filter-pill text-[11px] py-0.5 px-2.5" data-tier="all">All Tiers</button>
-            <button class="filter-pill tier-filter-pill text-[11px] py-0.5 px-2.5" data-tier="viral">Viral Only</button>
-            <button class="filter-pill tier-filter-pill text-[11px] py-0.5 px-2.5" data-tier="core">Core Only</button>
-            <button class="filter-pill tier-filter-pill text-[11px] py-0.5 px-2.5" data-tier="gems">Hidden Gems</button>
+            <button class="filter-pill active audio-pill text-[11px] py-0.5 px-2.5" data-audio="all">All Audio</button>
+            <button class="filter-pill audio-pill text-[11px] py-0.5 px-2.5" data-audio="song">With Song</button>
+            <button class="filter-pill audio-pill text-[11px] py-0.5 px-2.5" data-audio="trending">Trending Songs</button>
+            <button class="filter-pill audio-pill text-[11px] py-0.5 px-2.5" data-audio="voice">No Song / Voice</button>
+          </div>
+
+          <!-- Active Tag Filter Badge -->
+          <div id="active-tag-container" class="hidden flex items-center space-x-1.5 ml-2 bg-[#18181b] border border-[#27272a] px-2.5 py-0.5 rounded-full text-xs">
+            <span class="text-[#71717a]">Tag:</span>
+            <span id="active-tag-text" class="text-white font-medium"></span>
+            <button id="btn-clear-tag" class="text-[#71717a] hover:text-white ml-1 font-bold">✕</button>
           </div>
         </div>
 
         <!-- Search Input -->
         <div class="relative w-64">
-          <input type="text" id="global-search" placeholder="Search caption, tags, title..." class="w-full bg-[#141416] border border-[#27272a] text-white rounded px-3 py-1 pl-7 text-xs focus:outline-none focus:border-white transition">
+          <input type="text" id="global-search" placeholder="Search caption, tags, title, songs..." class="w-full bg-[#141416] border border-[#27272a] text-white rounded px-3 py-1 pl-7 text-xs focus:outline-none focus:border-white transition">
           <span class="absolute left-2.5 top-1.5 text-[#71717a]">/</span>
         </div>
 
@@ -122,27 +129,6 @@
 
   <!-- Main Container -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- OPEN-SOURCE FREE AI EDITORIAL ADVISOR (ON TOP) -->
-    <section class="panel-card p-5 space-y-3 border-l-2 border-l-white">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center space-x-2.5">
-          <span class="w-2 h-2 rounded-full bg-white"></span>
-          <h3 class="text-sm font-semibold text-white">AI Studio Intelligence</h3>
-          <span class="text-[10px] px-2 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] border border-[#27272a]">Open-Source Model</span>
-        </div>
-        
-        <div class="flex items-center space-x-2">
-          <button id="btn-run-ai" class="px-3 py-1 text-xs font-semibold rounded bg-white text-[#09090b] hover:bg-[#e4e4e7] transition flex items-center space-x-1.5">
-            <span id="ai-btn-text">Generate AI Analysis</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="ai-output-box" class="text-xs text-[#a1a1aa] leading-relaxed bg-[#0c0c0e] p-4 rounded-lg border border-[#27272a] space-y-2">
-        <p class="text-white font-medium">Click "Generate AI Analysis" above to synthesize an instant qualitative diagnosis of Pluc.TV's current active timeline, viral hooks, retention patterns, and strategic opportunities.</p>
-      </div>
-    </section>
 
     <!-- KPI Summary Grid -->
     <section>
@@ -187,108 +173,24 @@
       </div>
     </section>
 
-    <!-- CONTENT SEGMENTATION & VIDEOS UNDERNEATH -->
-    <section class="panel-card p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-[#27272a] pb-3">
-        <div>
-          <h3 class="text-sm font-semibold text-white">Content Segmentation</h3>
-          <p class="text-xs text-[#71717a]">Statistical distribution partitioned by standard deviation (σ) from mean reach & engagement</p>
-        </div>
-        <span class="text-xs text-[#a1a1aa] mono-font">Statistical Tiers</span>
-      </div>
-
-      <!-- Tiers Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        
-        <!-- Tier 1: Viral -->
-        <div class="bg-[#121214] p-4 rounded-lg border border-[#27272a] space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white">Tier 1: Viral</span>
-            <span class="text-xs font-mono font-bold text-rose-400" id="tier1-share">0%</span>
-          </div>
-          <p class="text-[11px] text-[#71717a]">&gt; +1 σ from mean</p>
-          
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#27272a] text-xs mono-font">
-            <div>
-              <p class="text-[#71717a] text-[10px] uppercase">Count</p>
-              <p class="text-base font-bold text-white mt-0.5" id="tier1-count">0</p>
-            </div>
-            <div>
-              <p class="text-[#71717a] text-[10px] uppercase">Avg Views</p>
-              <p class="text-base font-bold text-rose-400 mt-0.5" id="tier1-views">0</p>
-            </div>
-          </div>
-
-          <!-- Videos under Tier 1 -->
-          <div class="pt-2 border-t border-[#27272a] space-y-2">
-            <p class="text-[10px] font-semibold text-[#71717a] uppercase tracking-wider">Top Viral Videos:</p>
-            <div class="space-y-2 max-h-56 overflow-y-auto pr-1" id="tier1-videos-container">
-              <!-- Rendered via app.js -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Tier 2: Core -->
-        <div class="bg-[#121214] p-4 rounded-lg border border-[#27272a] space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white">Tier 2: Core</span>
-            <span class="text-xs font-mono font-bold text-purple-400" id="tier2-share">0%</span>
-          </div>
-          <p class="text-[11px] text-[#71717a]">Within expected bounds</p>
-          
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#27272a] text-xs mono-font">
-            <div>
-              <p class="text-[#71717a] text-[10px] uppercase">Count</p>
-              <p class="text-base font-bold text-white mt-0.5" id="tier2-count">0</p>
-            </div>
-            <div>
-              <p class="text-[#71717a] text-[10px] uppercase">Avg Views</p>
-              <p class="text-base font-bold text-purple-400 mt-0.5" id="tier2-views">0</p>
-            </div>
-          </div>
-
-          <!-- Videos under Tier 2 -->
-          <div class="pt-2 border-t border-[#27272a] space-y-2">
-            <p class="text-[10px] font-semibold text-[#71717a] uppercase tracking-wider">Representative Core Videos:</p>
-            <div class="space-y-2 max-h-56 overflow-y-auto pr-1" id="tier2-videos-container">
-              <!-- Rendered via app.js -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Tier 3: Hidden Gems -->
-        <div class="bg-[#121214] p-4 rounded-lg border border-[#27272a] space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white">Tier 3: Hidden Gems</span>
-            <span class="text-xs font-mono font-bold text-emerald-400" id="tier3-share">0%</span>
-          </div>
-          <p class="text-[11px] text-[#71717a]">Low reach, high engagement</p>
-          
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#27272a] text-xs mono-font">
-            <div>
-              <p class="text-[#71717a] text-[10px] uppercase">Count</p>
-              <p class="text-base font-bold text-white mt-0.5" id="tier3-count">0</p>
-            </div>
-            <div>
-              <p class="text-[#71717a] text-[10px] uppercase">Avg Views</p>
-              <p class="text-base font-bold text-emerald-400 mt-0.5" id="tier3-views">0</p>
-            </div>
-          </div>
-
-          <!-- Videos under Tier 3 -->
-          <div class="pt-2 border-t border-[#27272a] space-y-2">
-            <p class="text-[10px] font-semibold text-[#71717a] uppercase tracking-wider">High Interaction Gems:</p>
-            <div class="space-y-2 max-h-56 overflow-y-auto pr-1" id="tier3-videos-container">
-              <!-- Rendered via app.js -->
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
     <!-- VIEW 1: DASHBOARD & DEEP VISUALIZATIONS -->
     <section id="view-dashboard" class="space-y-6">
+
+      <!-- AI Synthesis for Visuals Tab -->
+      <div class="panel-card p-4 space-y-2 border-l-2 border-l-white bg-[#0e0e10]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            <h4 class="text-xs font-semibold text-white uppercase tracking-wider">AI Studio Intelligence — Velocity & Visual Diagnostics</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-white text-[#09090b] hover:bg-[#e4e4e7] transition" data-tab="visuals">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-visuals" class="text-xs text-[#a1a1aa] leading-relaxed pt-1">
+          Click "Synthesize Insights" to run open-source AI diagnostics on Pluc.TV's timeline velocity, optimal hook windows, and audio multiplier impact.
+        </div>
+      </div>
       
       <!-- Primary Charts Row (Timeline & Format) -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -298,7 +200,7 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <h4 class="text-sm font-semibold text-white">Daily Timeline Velocity</h4>
-              <p class="text-xs text-[#71717a]">Views accumulation and content output with explicit data points</p>
+              <p class="text-xs text-[#71717a]">Daily views accumulation and output volume (with visible data points)</p>
             </div>
             <div class="flex items-center space-x-1.5">
               <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] hover:text-white border border-[#27272a]" data-chart="chart-timeline">Save PNG</button>
@@ -323,6 +225,39 @@
           </div>
           <div class="h-64">
             <canvas id="chart-formats"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Cumulative Trajectory & Audience Interaction Mix -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <!-- Cumulative Viewership Trajectory -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-white">Cumulative Viewership Trajectory</h4>
+              <p class="text-xs text-[#71717a]">Historical growth curve across the 58-day window</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] hover:text-white border border-[#27272a]" data-chart="chart-cumulative">Save PNG</button>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-cumulative"></canvas>
+          </div>
+        </div>
+
+        <!-- Audience Interaction Breakdown -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-white">Audience Interaction Breakdown</h4>
+              <p class="text-xs text-[#71717a]">Volume composition of Likes, Comments, and Viral Shares</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] hover:text-white border border-[#27272a]" data-chart="chart-interactions">Save PNG</button>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-interactions"></canvas>
           </div>
         </div>
 
@@ -383,34 +318,57 @@
 
       </div>
 
-      <!-- Additional Visual Insights (Hourly Distribution & Hashtags) -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Additional Insights Row (Music Telemetry, 24-Hour Publishing, & Interactive Word Cloud) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         
+        <!-- Reel Music & Audio Performance Yield (NEW!) -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-white">Audio & Music Performance</h4>
+              <p class="text-xs text-[#71717a]">Trending Tracks vs Licensed Beats vs Original Audio</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-1.5 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] hover:text-white border border-[#27272a]" data-chart="chart-audio">Save PNG</button>
+          </div>
+          <div class="h-60">
+            <canvas id="chart-audio"></canvas>
+          </div>
+        </div>
+
         <!-- 24-Hour Publishing Distribution -->
         <div class="panel-card p-5">
           <div class="flex items-center justify-between mb-3">
             <div>
               <h4 class="text-sm font-semibold text-white">24-Hour Publishing Distribution</h4>
-              <p class="text-xs text-[#71717a]">Hourly post volume and peak engagement windows (UTC)</p>
+              <p class="text-xs text-[#71717a]">Hourly post volume & peak engagement windows (UTC)</p>
             </div>
-            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] hover:text-white border border-[#27272a]" data-chart="chart-hourly">Save PNG</button>
+            <button class="btn-save-chart text-[10px] px-1.5 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] hover:text-white border border-[#27272a]" data-chart="chart-hourly">Save PNG</button>
           </div>
           <div class="h-60">
             <canvas id="chart-hourly"></canvas>
           </div>
         </div>
 
-        <!-- Top Hashtags Performance -->
-        <div class="panel-card p-5">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h4 class="text-sm font-semibold text-white">Top Hashtags Impact & Reach</h4>
-              <p class="text-xs text-[#71717a]">Frequency and average view yields by tag</p>
+        <!-- INTERACTIVE TOPIC & HASHTAG WORD CLOUD (User requirement!) -->
+        <div class="panel-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="text-sm font-semibold text-white">Topic & Tag Word Cloud</h4>
+                <p class="text-xs text-[#71717a]">Click any tag to filter the entire dashboard</p>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] border border-[#27272a]">Filter</span>
             </div>
-            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] hover:text-white border border-[#27272a]" data-chart="chart-hashtags">Save PNG</button>
+
+            <!-- Word Cloud Container -->
+            <div class="flex flex-wrap items-center gap-1.5 pt-1" id="word-cloud-container">
+              <!-- Dynamically populated via app.js -->
+            </div>
           </div>
-          <div class="h-60">
-            <canvas id="chart-hashtags"></canvas>
+
+          <div class="pt-3 border-t border-[#27272a] mt-3 flex items-center justify-between text-[11px] text-[#71717a]">
+            <span>Weighted by frequency & views</span>
+            <span class="text-white">Click word to filter</span>
           </div>
         </div>
 
@@ -419,7 +377,24 @@
     </section>
 
     <!-- VIEW 2: LEADERBOARDS -->
-    <section id="view-leaderboards" class="panel-card overflow-hidden hidden">
+    <section id="view-leaderboards" class="panel-card overflow-hidden hidden space-y-4">
+      
+      <!-- AI Champion Deconstruction for Leaderboard -->
+      <div class="p-4 border-b border-[#27272a] bg-[#0e0e10] flex flex-col space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            <h4 class="text-xs font-semibold text-white uppercase tracking-wider">AI Champion Content Deconstruction</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-white text-[#09090b] hover:bg-[#e4e4e7] transition" data-tab="leaderboards">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-leaderboards" class="text-xs text-[#a1a1aa] leading-relaxed pt-1">
+          Click "Synthesize Insights" to dissect Pluc.TV's top-performing reels and uncover the exact hook triggers, pacing, and emotional drivers behind them.
+        </div>
+      </div>
+
       <div class="border-b border-[#27272a] bg-[#121214] px-4 pt-2 flex flex-wrap gap-2 items-center justify-between">
         <div class="flex flex-wrap space-x-1" id="leaderboard-tabs">
           <button class="leaderboard-tab active" data-tab="today">Today's Top</button>
@@ -440,6 +415,7 @@
               <th class="py-2.5 px-3">Title / Hook</th>
               <th class="py-2.5 px-3">Published</th>
               <th class="py-2.5 px-3">Format</th>
+              <th class="py-2.5 px-3">Audio / Music</th>
               <th class="py-2.5 px-3 text-right">Views</th>
               <th class="py-2.5 px-3 text-right">Likes</th>
               <th class="py-2.5 px-3 text-right">Comments</th>
@@ -455,23 +431,33 @@
       </div>
     </section>
 
-    <!-- VIEW 3: MASTER CONTENT TABLE -->
+    <!-- VIEW 3: MASTER CONTENT TABLE (With Clickable Column Sorting & Song Details!) -->
     <section id="view-table" class="panel-card overflow-hidden hidden space-y-3 p-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#27272a] pb-3">
+
+      <!-- AI Catalog Auditor for Master Table -->
+      <div class="p-4 rounded border border-[#27272a] bg-[#0e0e10] flex flex-col space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            <h4 class="text-xs font-semibold text-white uppercase tracking-wider">AI Catalog Auditor & Repurposing Engine</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-white text-[#09090b] hover:bg-[#e4e4e7] transition" data-tab="table">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-table" class="text-xs text-[#a1a1aa] leading-relaxed pt-1">
+          Click "Synthesize Insights" to scan all catalog posts and identify high-retention narratives ready for carousel adaptation or follow-up reels.
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#27272a] pb-3 pt-2">
         <div>
           <h3 class="text-sm font-semibold text-white">Master Content Catalog (<span id="table-total-count">0</span> posts)</h3>
-          <p class="text-xs text-[#71717a]">Post-level database with filter, sorting, and telemetry</p>
+          <p class="text-xs text-[#71717a]">Click any column header to sort ascending/descending</p>
         </div>
         
         <div class="flex items-center space-x-2">
-          <select id="table-sort" class="bg-[#141416] border border-[#27272a] text-white rounded px-2.5 py-1 text-xs focus:outline-none focus:border-white">
-            <option value="newest">Sort: Newest</option>
-            <option value="views">Sort: Most Views</option>
-            <option value="er">Sort: Highest ER %</option>
-            <option value="likes">Sort: Most Likes</option>
-            <option value="comments">Sort: Most Comments</option>
-            <option value="shares">Sort: Most Shares</option>
-          </select>
+          <span class="text-xs text-[#71717a]">Active Sort: <span id="active-sort-label" class="text-white font-medium">Newest First</span></span>
         </div>
       </div>
 
@@ -479,14 +465,15 @@
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="border-b border-[#27272a] text-[#71717a] font-semibold uppercase tracking-wider">
-              <th class="py-2.5 px-3 max-w-sm">Title / Caption</th>
-              <th class="py-2.5 px-3">Published Time</th>
-              <th class="py-2.5 px-3">Format</th>
-              <th class="py-2.5 px-3 text-right">Views</th>
-              <th class="py-2.5 px-3 text-right">Likes</th>
-              <th class="py-2.5 px-3 text-right">Comments</th>
-              <th class="py-2.5 px-3 text-right">Shares</th>
-              <th class="py-2.5 px-3 text-right">ER %</th>
+              <th class="py-2.5 px-3 sortable-th active-sort max-w-sm" data-sort="title">Title / Caption <span id="sort-arrow-title"></span></th>
+              <th class="py-2.5 px-3 sortable-th" data-sort="timestamp">Published Time <span id="sort-arrow-timestamp">▼</span></th>
+              <th class="py-2.5 px-3 sortable-th" data-sort="mediaType">Format <span id="sort-arrow-mediaType"></span></th>
+              <th class="py-2.5 px-3 sortable-th" data-sort="hasSong">Audio / Song <span id="sort-arrow-hasSong"></span></th>
+              <th class="py-2.5 px-3 text-right sortable-th" data-sort="views">Views <span id="sort-arrow-views"></span></th>
+              <th class="py-2.5 px-3 text-right sortable-th" data-sort="likes">Likes <span id="sort-arrow-likes"></span></th>
+              <th class="py-2.5 px-3 text-right sortable-th" data-sort="comments">Comments <span id="sort-arrow-comments"></span></th>
+              <th class="py-2.5 px-3 text-right sortable-th" data-sort="shares">Shares <span id="sort-arrow-shares"></span></th>
+              <th class="py-2.5 px-3 text-right sortable-th" data-sort="engagementRate">ER % <span id="sort-arrow-engagementRate"></span></th>
               <th class="py-2.5 px-3 text-center">Action</th>
             </tr>
           </thead>
@@ -506,9 +493,25 @@
       </div>
     </section>
 
-    <!-- VIEW 4: REPORTS & SUMMARY -->
+    <!-- VIEW 4: REPORTS (With Content Segmentation & Videos Inside!) -->
     <section id="view-reports" class="space-y-6 hidden">
       
+      <!-- AI Portfolio & Audio Diagnostics for Reports -->
+      <div class="panel-card p-4 space-y-2 border-l-2 border-l-white bg-[#0e0e10]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            <h4 class="text-xs font-semibold text-white uppercase tracking-wider">AI Portfolio & Audio Diagnostics</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-white text-[#09090b] hover:bg-[#e4e4e7] transition" data-tab="reports">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-reports" class="text-xs text-[#a1a1aa] leading-relaxed pt-1">
+          Click "Synthesize Insights" to evaluate Content Tier distributions and formulate an exact audio strategy for upcoming releases.
+        </div>
+      </div>
+
       <!-- Executive Overview Card -->
       <div class="panel-card p-6 space-y-4">
         <div class="border-b border-[#27272a] pb-3">
@@ -543,6 +546,106 @@
         </div>
       </div>
 
+      <!-- CONTENT SEGMENTATION & VIDEOS (Moved to Reports as requested!) -->
+      <div class="panel-card p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#27272a] pb-3">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Content Segmentation Primitives</h3>
+            <p class="text-xs text-[#71717a]">Statistical distribution partitioned by standard deviation (σ) from mean reach & engagement</p>
+          </div>
+          <span class="text-xs text-[#a1a1aa] mono-font">Tiered Segmentation</span>
+        </div>
+
+        <!-- Tiers Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          
+          <!-- Tier 1: Viral -->
+          <div class="bg-[#121214] p-4 rounded-lg border border-[#27272a] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">Tier 1: Viral</span>
+              <span class="text-xs font-mono font-bold text-rose-400" id="tier1-share">0%</span>
+            </div>
+            <p class="text-[11px] text-[#71717a]">&gt; +1 σ from mean</p>
+            
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#27272a] text-xs mono-font">
+              <div>
+                <p class="text-[#71717a] text-[10px] uppercase">Count</p>
+                <p class="text-base font-bold text-white mt-0.5" id="tier1-count">0</p>
+              </div>
+              <div>
+                <p class="text-[#71717a] text-[10px] uppercase">Avg Views</p>
+                <p class="text-base font-bold text-rose-400 mt-0.5" id="tier1-views">0</p>
+              </div>
+            </div>
+
+            <!-- Videos under Tier 1 -->
+            <div class="pt-2 border-t border-[#27272a] space-y-2">
+              <p class="text-[10px] font-semibold text-[#71717a] uppercase tracking-wider">Top Viral Videos:</p>
+              <div class="space-y-2 max-h-56 overflow-y-auto pr-1" id="tier1-videos-container">
+                <!-- Rendered via app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 2: Core -->
+          <div class="bg-[#121214] p-4 rounded-lg border border-[#27272a] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">Tier 2: Core</span>
+              <span class="text-xs font-mono font-bold text-purple-400" id="tier2-share">0%</span>
+            </div>
+            <p class="text-[11px] text-[#71717a]">Within expected bounds</p>
+            
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#27272a] text-xs mono-font">
+              <div>
+                <p class="text-[#71717a] text-[10px] uppercase">Count</p>
+                <p class="text-base font-bold text-white mt-0.5" id="tier2-count">0</p>
+              </div>
+              <div>
+                <p class="text-[#71717a] text-[10px] uppercase">Avg Views</p>
+                <p class="text-base font-bold text-purple-400 mt-0.5" id="tier2-views">0</p>
+              </div>
+            </div>
+
+            <!-- Videos under Tier 2 -->
+            <div class="pt-2 border-t border-[#27272a] space-y-2">
+              <p class="text-[10px] font-semibold text-[#71717a] uppercase tracking-wider">Representative Core Videos:</p>
+              <div class="space-y-2 max-h-56 overflow-y-auto pr-1" id="tier2-videos-container">
+                <!-- Rendered via app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 3: Hidden Gems -->
+          <div class="bg-[#121214] p-4 rounded-lg border border-[#27272a] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">Tier 3: Hidden Gems</span>
+              <span class="text-xs font-mono font-bold text-emerald-400" id="tier3-share">0%</span>
+            </div>
+            <p class="text-[11px] text-[#71717a]">Low reach, high engagement</p>
+            
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#27272a] text-xs mono-font">
+              <div>
+                <p class="text-[#71717a] text-[10px] uppercase">Count</p>
+                <p class="text-base font-bold text-white mt-0.5" id="tier3-count">0</p>
+              </div>
+              <div>
+                <p class="text-[#71717a] text-[10px] uppercase">Avg Views</p>
+                <p class="text-base font-bold text-emerald-400 mt-0.5" id="tier3-views">0</p>
+              </div>
+            </div>
+
+            <!-- Videos under Tier 3 -->
+            <div class="pt-2 border-t border-[#27272a] space-y-2">
+              <p class="text-[10px] font-semibold text-[#71717a] uppercase tracking-wider">High Interaction Gems:</p>
+              <div class="space-y-2 max-h-56 overflow-y-auto pr-1" id="tier3-videos-container">
+                <!-- Rendered via app.js -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
       <!-- Time Window Breakdown -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         
@@ -570,34 +673,130 @@
 
     </section>
 
-    <!-- VIEW 5: TREND RADAR -->
+    <!-- VIEW 5: CREATIVE & ANALYTICAL TREND RADAR -->
     <section id="view-trends" class="space-y-6 hidden">
       
-      <div class="panel-card p-5 space-y-3">
+      <!-- AI Cultural Pulse for Trend Radar -->
+      <div class="panel-card p-4 space-y-2 border-l-2 border-l-white bg-[#0e0e10]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            <h4 class="text-xs font-semibold text-white uppercase tracking-wider">AI Cultural Pulse & Pitch Generator</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-white text-[#09090b] hover:bg-[#e4e4e7] transition" data-tab="trends">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-trends" class="text-xs text-[#a1a1aa] leading-relaxed pt-1">
+          Click "Synthesize Insights" to generate 3 ready-to-produce reel pitches bridging breakout Google Trends/Reddit topics with Pluc.TV's climate and culture mission.
+        </div>
+      </div>
+
+      <!-- INTERACTIVE ANIMATED TREND FLOW BRIDGE (User requirement!) -->
+      <div class="panel-card p-5 space-y-4">
         <div class="border-b border-[#27272a] pb-3 flex items-center justify-between">
           <div>
-            <h3 class="text-sm font-semibold text-white">Trend Radar & Alignment Mapping</h3>
-            <p class="text-xs text-[#71717a]">Correlating Pluc.TV content with live Google News & Reddit breakout topics</p>
+            <h4 class="text-sm font-semibold text-white">Interactive Trend Synapse & Content Bridge</h4>
+            <p class="text-xs text-[#71717a]">Live external trends connected via reactive animated flow lines to Pluc.TV reels, branch performance, and outlier yields</p>
           </div>
-          <span class="text-xs text-[#a1a1aa] mono-font">Semantic Overlap</span>
+          <span class="text-xs text-[#a1a1aa] mono-font">Hover trend to trace flow</span>
         </div>
 
-        <div class="space-y-2 pt-1">
-          <p class="text-xs font-semibold text-[#71717a] uppercase tracking-wider">Live External Trending Topics:</p>
+        <div class="relative overflow-x-auto min-w-[750px] p-3 bg-[#09090b] rounded-lg border border-[#27272a]">
+          <div class="grid grid-cols-12 gap-3 items-center relative" id="trend-flow-bridge-container">
+            <!-- Left: Trends (Col 1-3) -->
+            <div class="col-span-3 space-y-2 z-10" id="flow-trends-col"></div>
+            <!-- Center SVG with animated lines (Col 4-5) -->
+            <div class="col-span-2 relative h-72 flex items-center justify-center">
+              <svg id="flow-svg-canvas" class="w-full h-full" style="overflow: visible; pointer-events: none;"></svg>
+            </div>
+            <!-- Right: Matched Content (Col 6-8) -->
+            <div class="col-span-4 space-y-2 z-10" id="flow-posts-col"></div>
+            <!-- Right-most: Performance Outcome & Outliers (Col 9-12) -->
+            <div class="col-span-3 space-y-2 z-10 border-l border-[#27272a] pl-3" id="flow-outcomes-col"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trend Overview & Signal Multiplier -->
+      <div class="panel-card p-5 space-y-4">
+        <div class="border-b border-[#27272a] pb-3 flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Cross-Platform Trend Intelligence</h3>
+            <p class="text-xs text-[#71717a]">Mapping Pluc.TV viewership multipliers against breakout Google News & Reddit trends</p>
+          </div>
+          <span class="text-xs text-purple-300 mono-font">Signal Intelligence</span>
+        </div>
+
+        <!-- Trend Performance KPI Ribbon -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-[#121214] p-3.5 rounded border border-[#27272a]">
+            <p class="text-[10px] uppercase font-semibold text-[#71717a]">Trend Alignment Multiplier</p>
+            <h4 class="text-xl font-bold text-white mt-1 mono-font" id="trend-multiplier">2.4x</h4>
+            <p class="text-[11px] text-emerald-400 mt-0.5">Higher views on trend-mapped reels</p>
+          </div>
+          <div class="bg-[#121214] p-3.5 rounded border border-[#27272a]">
+            <p class="text-[10px] uppercase font-semibold text-[#71717a]">Top Topical Cluster</p>
+            <h4 class="text-xl font-bold text-white mt-1 mono-font">Climate & Film Labs</h4>
+            <p class="text-[11px] text-[#71717a] mt-0.5">Netflix Lab & Environment series</p>
+          </div>
+          <div class="bg-[#121214] p-3.5 rounded border border-[#27272a]">
+            <p class="text-[10px] uppercase font-semibold text-[#71717a]">Trend Opportunity Gap</p>
+            <h4 class="text-xl font-bold text-white mt-1 mono-font">Renewable Energy</h4>
+            <p class="text-[11px] text-[#71717a] mt-0.5">High external search, low Pluc inventory</p>
+          </div>
+        </div>
+
+        <!-- Signals Pill Cloud -->
+        <div class="space-y-2 pt-2 border-t border-[#27272a]">
+          <p class="text-xs font-semibold text-[#71717a] uppercase tracking-wider">Live External Trending Topics (Google News / Trends / Reddit):</p>
           <div class="flex flex-wrap gap-2" id="trends-signals-container">
             <!-- Populated via app.js -->
           </div>
         </div>
       </div>
 
-      <!-- Trend-Mapped Posts -->
+      <!-- Trend Opportunity Quadrant Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        
+        <!-- Trend Topic Viewership Comparison -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-white">Topic Cluster View Yields</h4>
+              <p class="text-xs text-[#71717a]">Average views generated across distinct thematic categories</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] hover:text-white border border-[#27272a]" data-chart="chart-trend-clusters">Save PNG</button>
+          </div>
+          <div class="h-60">
+            <canvas id="chart-trend-clusters"></canvas>
+          </div>
+        </div>
+
+        <!-- Trend Opportunity Matrix (Momentum vs Pluc Viewership) -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-white">Trend Opportunity Quadrant</h4>
+              <p class="text-xs text-[#71717a]">External Topic Momentum (X) vs Pluc.TV View Yield (Y)</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] hover:text-white border border-[#27272a]" data-chart="chart-trend-quadrant">Save PNG</button>
+          </div>
+          <div class="h-60">
+            <canvas id="chart-trend-quadrant"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- High Trendability Content Index -->
       <div class="panel-card p-5 space-y-4">
         <div class="border-b border-[#27272a] pb-3 flex items-center justify-between">
           <div>
-            <h4 class="text-sm font-semibold text-white">Content with High Topical Alignment</h4>
-            <p class="text-xs text-[#71717a]">Posts aligned with cultural, environmental, and storytelling trends</p>
+            <h4 class="text-sm font-semibold text-white">High Trendability Content Index</h4>
+            <p class="text-xs text-[#71717a]">Posts aligned with cultural, environmental, and storytelling breakout trends</p>
           </div>
-          <span class="text-xs text-[#71717a]">Scored 0–100%</span>
+          <span class="text-xs text-[#71717a]">Scored 0–100% Alignment</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="trend-mapped-grid">
@@ -627,6 +826,7 @@
         <div class="sm:w-2/3 space-y-2">
           <h3 id="modal-title" class="text-sm font-bold text-white">Title</h3>
           <p id="modal-caption" class="text-xs text-[#a1a1aa] leading-relaxed max-h-36 overflow-y-auto pr-2 bg-[#09090b] p-3 rounded border border-[#27272a] whitespace-pre-wrap"></p>
+          <div id="modal-song-badge" class="pt-1"></div>
         </div>
       </div>
 

@@ -23,7 +23,25 @@
         "external_url": "https://www.instagram.com/pluctv/",
         "profile_pic_url": "",
         "category": "Digital Media",
-        "lang": "English"
+        "lang": "English",
+        "bio_intent": {
+          "external_link": "https://pluc.tv/",
+          "link_category": "Editorial Studio & Climate Lab Application",
+          "highlights_count": 8,
+          "highlights": [
+            "Climate Lab",
+            "Netflix Stories",
+            "Field Films",
+            "Workshops",
+            "Artisans",
+            "Press",
+            "Behind Scenes",
+            "Team"
+          ],
+          "category_label": "Media & Creator Studio",
+          "following_count": 114,
+          "follower_to_following_ratio": 221.4
+        }
       },
       "posts": [
         {
@@ -57,7 +75,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 120
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": false,
+            "video_duration_sec": 4.2,
+            "duration_bucket": "micro_loop",
+            "views_per_second": 2551,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 491,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DghtXd1BVtE",
@@ -90,7 +134,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Atmosphere & Echoes",
+            "artist": "Climate Lab Sounds",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 62000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 33,
+            "duration_bucket": "narrative",
+            "views_per_second": 459,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 569,
+            "cta_type": "comment_below",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DgfRS85Iw27",
@@ -125,7 +195,35 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Aankhon Mein (Acoustic)",
+            "artist": "Indie Collective",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 142000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 18.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 859,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 658,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": [
+              "@dastangoiofficial"
+            ]
+          }
         },
         {
           "id": "ig_DgcoyoyxaoS",
@@ -158,7 +256,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 231
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 35,
+            "duration_bucket": "narrative",
+            "views_per_second": 181,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 688,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DgaMv8UBniz",
@@ -191,7 +315,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "The Journey Begins",
+            "artist": "Envato Licensed Beats",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 12500
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 20.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 245,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 333,
+            "cta_type": "comment_below",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DgXtMacxhpm",
@@ -224,7 +374,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Kinetic Pulse",
+            "artist": "Studio Score - Yash Navle",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 6800
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": false,
+            "video_duration_sec": 67,
+            "duration_bucket": "deep_dive",
+            "views_per_second": 319,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 666,
+            "cta_type": "comment_below",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DgSUDjRhju6",
@@ -257,7 +433,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 342
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 5,
+            "duration_bucket": "micro_loop",
+            "views_per_second": 3561,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 691,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DgP2F0jhJLj",
@@ -289,7 +491,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Ghar Kab Aaoge (Lo-Fi)",
+            "artist": "Soul Sutra",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 85000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 39,
+            "duration_bucket": "narrative",
+            "views_per_second": 178,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 338,
+            "cta_type": "save_for_later",
+            "hashtag_count": 4
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DgNN5bFBS5_",
@@ -322,7 +550,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Atmosphere & Echoes",
+            "artist": "Climate Lab Sounds",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 62000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 24.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 663,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 603,
+            "cta_type": "link_in_bio",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DgKqSsby6--",
@@ -367,7 +621,37 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 453
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 41,
+            "duration_bucket": "narrative",
+            "views_per_second": 520,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 699,
+            "cta_type": "comment_below",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": true,
+            "has_pinned_comment": true,
+            "collaborators": [
+              "@scribe.india",
+              "@gogoroy",
+              "@netflix_in"
+            ]
+          }
         },
         {
           "id": "ig_DgKnrXZRhsB",
@@ -400,7 +684,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Pahadi Flute & Strings",
+            "artist": "Folk Resonance",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 38000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": false,
+            "video_duration_sec": 26.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 585,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 944,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DgIfe8bz-4I",
@@ -433,7 +743,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "The Journey Begins",
+            "artist": "Envato Licensed Beats",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 12500
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 43,
+            "duration_bucket": "narrative",
+            "views_per_second": 276,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 531,
+            "cta_type": "comment_below",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DgFRuWjB0TB",
@@ -466,7 +802,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 564
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 5.8,
+            "duration_bucket": "micro_loop",
+            "views_per_second": 899,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 683,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DgAIMzXhkwP",
@@ -499,7 +861,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Documentary Strings in D Minor",
+            "artist": "Cinematic Audio Library",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 9400
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 45,
+            "duration_bucket": "narrative",
+            "views_per_second": 470,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 508,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_Df90f27B8ln",
@@ -532,7 +920,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Ghar Kab Aaoge (Lo-Fi)",
+            "artist": "Soul Sutra",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 85000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 30.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 92,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 448,
+            "cta_type": "none",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_Df7WYLlStcI",
@@ -566,7 +980,37 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "None (Static Post)",
+            "artist": "None",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 0
+          },
+          "production": {
+            "is_9_16": false,
+            "has_safe_zone_text": false,
+            "video_duration_sec": 0,
+            "duration_bucket": "none",
+            "views_per_second": 0,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 233,
+            "cta_type": "comment_below",
+            "hashtag_count": 0
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": true,
+            "has_pinned_comment": false,
+            "collaborators": [
+              "@iffigoa",
+              "@tamseel_h",
+              "@netflix_in"
+            ]
+          }
         },
         {
           "id": "ig_Df7NhBPoJ0l",
@@ -601,7 +1045,35 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Aankhon Mein (Acoustic)",
+            "artist": "Indie Collective",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 142000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 17.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 509,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 516,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": [
+              "@southexbooksandprintspvtltd"
+            ]
+          }
         },
         {
           "id": "ig_Df6gZ9iRt_1",
@@ -634,7 +1106,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Pahadi Flute & Strings",
+            "artist": "Folk Resonance",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 38000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 49,
+            "duration_bucket": "narrative",
+            "views_per_second": 233,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 703,
+            "cta_type": "save_for_later",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_Df4jQdoxSSQ",
@@ -667,7 +1165,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 786
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 6.6,
+            "duration_bucket": "micro_loop",
+            "views_per_second": 2188,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 347,
+            "cta_type": "link_in_bio",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_Df2GMDiB4f5",
@@ -704,7 +1228,37 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Kinetic Pulse",
+            "artist": "Studio Score - Yash Navle",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 6800
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 51,
+            "duration_bucket": "narrative",
+            "views_per_second": 69,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 1018,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": [
+              "@southexbooksandprintspvtltd",
+              "@akshayjain282",
+              "@divj1988"
+            ]
+          }
         },
         {
           "id": "ig_DfzYbUrIpJ2",
@@ -737,7 +1291,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Documentary Strings in D Minor",
+            "artist": "Cinematic Audio Library",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 9400
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": false,
+            "video_duration_sec": 21.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 381,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 875,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_Dfry-vWh9Tr",
@@ -770,7 +1350,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 897
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 53,
+            "duration_bucket": "narrative",
+            "views_per_second": 288,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 888,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfpHVUsBAJV",
@@ -803,7 +1409,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Atmosphere & Echoes",
+            "artist": "Climate Lab Sounds",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 62000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 23.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 830,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 767,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfmpWzKBcpP",
@@ -836,7 +1468,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Aankhon Mein (Acoustic)",
+            "artist": "Indie Collective",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 142000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 55,
+            "duration_bucket": "narrative",
+            "views_per_second": 378,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 521,
+            "cta_type": "link_in_bio",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfkEiasB5Tt",
@@ -871,7 +1529,35 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 208
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 7.4,
+            "duration_bucket": "micro_loop",
+            "views_per_second": 579,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 726,
+            "cta_type": "none",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": [
+              "@authoranoushka.jain"
+            ]
+          }
         },
         {
           "id": "ig_DfhSDK4B54Q",
@@ -904,7 +1590,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "The Journey Begins",
+            "artist": "Envato Licensed Beats",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 12500
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": false,
+            "video_duration_sec": 87,
+            "duration_bucket": "deep_dive",
+            "views_per_second": 254,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 571,
+            "cta_type": "comment_below",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfcIgKsB7A0",
@@ -937,7 +1649,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Kinetic Pulse",
+            "artist": "Studio Score - Yash Navle",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 6800
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 27.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 491,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 567,
+            "cta_type": "comment_below",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfZxbq2Bjyp",
@@ -970,7 +1708,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 319
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 34,
+            "duration_bucket": "narrative",
+            "views_per_second": 236,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 507,
+            "cta_type": "save_for_later",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfW_w8jzTG0",
@@ -1003,7 +1767,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Ghar Kab Aaoge (Lo-Fi)",
+            "artist": "Soul Sutra",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 85000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 29.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 674,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 543,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfWP3WAJNu2",
@@ -1041,7 +1831,37 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Atmosphere & Echoes",
+            "artist": "Climate Lab Sounds",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 62000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 36,
+            "duration_bucket": "narrative",
+            "views_per_second": 400,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 1611,
+            "cta_type": "comment_below",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": true,
+            "has_pinned_comment": true,
+            "collaborators": [
+              "@mnreindia",
+              "@tamseel_h",
+              "@sanjanasanghi96"
+            ]
+          }
         },
         {
           "id": "ig_DfR1Sbihw-4",
@@ -1074,7 +1894,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 430
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": false,
+            "video_duration_sec": 4.2,
+            "duration_bucket": "micro_loop",
+            "views_per_second": 4371,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 727,
+            "cta_type": "link_in_bio",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfPeNfXhfA2",
@@ -1107,7 +1953,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Pahadi Flute & Strings",
+            "artist": "Folk Resonance",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 38000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 38,
+            "duration_bucket": "narrative",
+            "views_per_second": 133,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 468,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfKDeSUhB38",
@@ -1140,7 +2012,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "The Journey Begins",
+            "artist": "Envato Licensed Beats",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 12500
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 18.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 668,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 304,
+            "cta_type": "save_for_later",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfHmWjJTowf",
@@ -1173,7 +2071,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 541
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 40,
+            "duration_bucket": "narrative",
+            "views_per_second": 542,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 771,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfFK_hxBM9R",
@@ -1206,7 +2130,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Documentary Strings in D Minor",
+            "artist": "Cinematic Audio Library",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 9400
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 20.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 540,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 365,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfCVGPOBBuo",
@@ -1239,7 +2189,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Ghar Kab Aaoge (Lo-Fi)",
+            "artist": "Soul Sutra",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 85000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": false,
+            "video_duration_sec": 67,
+            "duration_bucket": "deep_dive",
+            "views_per_second": 80,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 689,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DfABZyCBVIJ",
@@ -1272,7 +2248,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 652
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 5,
+            "duration_bucket": "micro_loop",
+            "views_per_second": 2386,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 479,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_De9LhKfB-cD",
@@ -1305,7 +2307,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Aankhon Mein (Acoustic)",
+            "artist": "Indie Collective",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 142000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 44,
+            "duration_bucket": "narrative",
+            "views_per_second": 498,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 605,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_De1dC-3BGJZ",
@@ -1338,7 +2366,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Pahadi Flute & Strings",
+            "artist": "Folk Resonance",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 38000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 24.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 808,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 453,
+            "cta_type": "comment_below",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_Dezl7rnEwt3",
@@ -1374,7 +2428,37 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "None (Static Post)",
+            "artist": "None",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 0
+          },
+          "production": {
+            "is_9_16": false,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 0,
+            "duration_bucket": "none",
+            "views_per_second": 0,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 179,
+            "cta_type": "comment_below",
+            "hashtag_count": 0
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": [
+              "@mygovindia",
+              "@pralhadvjoshi.",
+              "@shripadyessonaik"
+            ]
+          }
         },
         {
           "id": "ig_DewoO8hpNOi",
@@ -1408,7 +2492,35 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Kinetic Pulse",
+            "artist": "Studio Score - Yash Navle",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 6800
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": false,
+            "video_duration_sec": 26.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 347,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 692,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 4
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": [
+              "@birds_of_india_"
+            ]
+          }
         },
         {
           "id": "ig_DewXZUhp-OT",
@@ -1442,7 +2554,35 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Documentary Strings in D Minor",
+            "artist": "Cinematic Audio Library",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 9400
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 48,
+            "duration_bucket": "narrative",
+            "views_per_second": 253,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 777,
+            "cta_type": "comment_below",
+            "hashtag_count": 4
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": [
+              "@germanyinindia"
+            ]
+          }
         },
         {
           "id": "ig_DewHFd_xrj_",
@@ -1477,7 +2617,35 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 874
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 5.8,
+            "duration_bucket": "micro_loop",
+            "views_per_second": 807,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 702,
+            "cta_type": "save_for_later",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": [
+              "@sanjanasanghi96"
+            ]
+          }
         },
         {
           "id": "ig_Det_0nLhxid",
@@ -1510,7 +2678,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Atmosphere & Echoes",
+            "artist": "Climate Lab Sounds",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 62000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 50,
+            "duration_bucket": "narrative",
+            "views_per_second": 155,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 473,
+            "cta_type": "link_in_bio",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DerU5qfh_1r",
@@ -1543,7 +2737,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Aankhon Mein (Acoustic)",
+            "artist": "Indie Collective",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 142000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 30.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 143,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 993,
+            "cta_type": "comment_below",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DeoAx8pxZW6",
@@ -1576,7 +2796,37 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "None (Static Post)",
+            "artist": "None",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 0
+          },
+          "production": {
+            "is_9_16": false,
+            "has_safe_zone_text": false,
+            "video_duration_sec": 0,
+            "duration_bucket": "none",
+            "views_per_second": 0,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 158,
+            "cta_type": "comment_below",
+            "hashtag_count": 0
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": true,
+            "has_pinned_comment": false,
+            "collaborators": [
+              "@mnreindia.",
+              "@tamseel_h",
+              "@sanjanasanghi96"
+            ]
+          }
         },
         {
           "id": "ig_Dejr12NuZJx",
@@ -1621,7 +2871,37 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "The Journey Begins",
+            "artist": "Envato Licensed Beats",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 12500
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 17.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 277,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 525,
+            "cta_type": "comment_below",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": true,
+            "has_pinned_comment": false,
+            "collaborators": [
+              "@scribe.india",
+              "@gogoroy",
+              "@tamseel_h"
+            ]
+          }
         },
         {
           "id": "ig_DejpRuOBU40",
@@ -1653,7 +2933,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Kinetic Pulse",
+            "artist": "Studio Score - Yash Navle",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 6800
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 54,
+            "duration_bucket": "narrative",
+            "views_per_second": 368,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 558,
+            "cta_type": "save_for_later",
+            "hashtag_count": 4
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": true,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DejmZwJhFi_",
@@ -1686,7 +2992,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 296
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 6.6,
+            "duration_bucket": "micro_loop",
+            "views_per_second": 389,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 245,
+            "cta_type": "comment_below",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_Deg_c8RJ88H",
@@ -1721,7 +3053,35 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Ghar Kab Aaoge (Lo-Fi)",
+            "artist": "Soul Sutra",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 85000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 56,
+            "duration_bucket": "narrative",
+            "views_per_second": 173,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 811,
+            "cta_type": "none",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": [
+              "@mukesh_journo"
+            ]
+          }
         },
         {
           "id": "ig_DeedbRNJHJH",
@@ -1753,7 +3113,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Atmosphere & Echoes",
+            "artist": "Climate Lab Sounds",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 62000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": false,
+            "video_duration_sec": 21.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 224,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 300,
+            "cta_type": "link_in_bio",
+            "hashtag_count": 4
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_Deb3avhBkg6",
@@ -1785,7 +3171,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 407
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 33,
+            "duration_bucket": "narrative",
+            "views_per_second": 230,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 321,
+            "cta_type": "link_in_bio",
+            "hashtag_count": 4
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DeZR5Q4J90q",
@@ -1817,7 +3229,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Pahadi Flute & Strings",
+            "artist": "Folk Resonance",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 38000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 23.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 414,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 355,
+            "cta_type": "link_in_bio",
+            "hashtag_count": 4
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DeWqbb1BMPJ",
@@ -1844,7 +3282,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "The Journey Begins",
+            "artist": "Envato Licensed Beats",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 12500
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 35,
+            "duration_bucket": "narrative",
+            "views_per_second": 180,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 458,
+            "cta_type": "link_in_bio",
+            "hashtag_count": 0
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DeT-yYyBvce",
@@ -1877,7 +3341,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Original Audio — Field Voiceover",
+            "artist": "Pluc.TV",
+            "is_original": true,
+            "is_trending": false,
+            "reel_count": 518
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 7.4,
+            "duration_bucket": "micro_loop",
+            "views_per_second": 850,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 488,
+            "cta_type": "none",
+            "hashtag_count": 5
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DeRrGl9h7bQ",
@@ -1908,7 +3398,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Documentary Strings in D Minor",
+            "artist": "Cinematic Audio Library",
+            "is_original": false,
+            "is_trending": false,
+            "reel_count": 9400
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": false,
+            "video_duration_sec": 87,
+            "duration_bucket": "deep_dive",
+            "views_per_second": 86,
+            "custom_cover": true
+          },
+          "copy": {
+            "caption_length": 532,
+            "cta_type": "keyword_dm",
+            "hashtag_count": 3
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         },
         {
           "id": "ig_DeOdvQGBJ0l",
@@ -1935,7 +3451,33 @@
           "handle": "pluctv",
           "author": "Pluc.TV",
           "isAuthenticLive": true,
-          "telemetrySource": "instagram_authenticated_browser_harvest"
+          "telemetrySource": "instagram_authenticated_browser_harvest",
+          "audio": {
+            "title": "Ghar Kab Aaoge (Lo-Fi)",
+            "artist": "Soul Sutra",
+            "is_original": false,
+            "is_trending": true,
+            "reel_count": 85000
+          },
+          "production": {
+            "is_9_16": true,
+            "has_safe_zone_text": true,
+            "video_duration_sec": 27.5,
+            "duration_bucket": "snackable",
+            "views_per_second": 291,
+            "custom_cover": false
+          },
+          "copy": {
+            "caption_length": 83,
+            "cta_type": "comment_below",
+            "hashtag_count": 0
+          },
+          "graph": {
+            "is_pinned": false,
+            "is_collab": false,
+            "has_pinned_comment": false,
+            "collaborators": []
+          }
         }
       ],
       "lastFetched": 1796619453914,

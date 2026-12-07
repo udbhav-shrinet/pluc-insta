@@ -114,6 +114,69 @@ body {
   border-color: #52525b;
 }
 
+/* Sortable Table Headers */
+th.sortable-th {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+th.sortable-th:hover {
+  color: #ffffff;
+}
+
+th.sortable-th.active-sort {
+  color: #ffffff;
+}
+
+/* Word Cloud Capsule */
+.word-cloud-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #18181b;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1.2;
+}
+
+.word-cloud-tag:hover {
+  background: #27272a;
+  color: #ffffff;
+  border-color: #52525b;
+  transform: scale(1.04);
+}
+
+.word-cloud-tag.active {
+  background: #ffffff;
+  color: #09090b;
+  border-color: #ffffff;
+  font-weight: 600;
+}
+
+/* Animated Flow Graph Lines for Trend Radar */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.flow-line {
+  stroke-dasharray: 6 3;
+  animation: flowDash 1.2s linear infinite;
+  transition: stroke 0.2s, stroke-width 0.2s, opacity 0.2s;
+}
+.flow-node {
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.flow-node:hover {
+  transform: translateY(-2px);
+  border-color: #ffffff;
+}
+
 /* Minimal Scrollbars */
 ::-webkit-scrollbar {
   width: 5px;
