@@ -877,7 +877,125 @@
       <!-- Trend Opportunity Quadrant Chart -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         
-        <!-- Trend Topic Viewership Comparison -->
+        <!-- SEARCH & HASHTAG TREND VELOCITY: GOOGLE TIMESFM (google-research/timesfm) -->
+      <div class="panel-card p-5 space-y-4">
+        <div class="border-b border-[#e4e4e7] pb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="px-2 py-0.5 rounded bg-[#f4f4f5] text-[#09090b] text-[10px] font-bold uppercase tracking-wider border border-[#e4e4e7]">Google TimesFM</span>
+              <h4 class="text-sm font-semibold text-[#09090b]">Search & Hashtag Trend Velocity</h4>
+            </div>
+            <p class="text-xs text-[#71717a] mt-0.5">Feeding Google Trends & search volumes into Google Research TimesFM to detect when topics are Peaking vs Burning Out</p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <a href="https://github.com/google-research/timesfm" target="_blank" rel="noopener noreferrer" class="text-[11px] text-[#71717a] hover:text-[#09090b] underline mono-font">
+              google-research/timesfm ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- TimesFM Velocity Summary Ribbon -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 bg-[#f8fafc] rounded border border-[#e4e4e7]">
+            <p class="text-[10px] text-[#71717a] uppercase font-semibold">Peaking Topics</p>
+            <h5 class="text-xl font-bold text-[#7c3aed] mt-0.5 mono-font">2 Topics</h5>
+            <p class="text-[10px] text-[#71717a]">At vertex (<5d to burnout)</p>
+          </div>
+          <div class="p-3 bg-[#f8fafc] rounded border border-[#e4e4e7]">
+            <p class="text-[10px] text-[#71717a] uppercase font-semibold">Burning Out Topics</p>
+            <h5 class="text-xl font-bold text-rose-600 mt-0.5 mono-font">3 Topics</h5>
+            <p class="text-[10px] text-rose-600 font-medium">Negative search velocity</p>
+          </div>
+          <div class="p-3 bg-[#f8fafc] rounded border border-[#e4e4e7]">
+            <p class="text-[10px] text-[#71717a] uppercase font-semibold">Breakout Acceleration</p>
+            <h5 class="text-xl font-bold text-[#059669] mt-0.5 mono-font">1 Topic</h5>
+            <p class="text-[10px] text-[#059669] font-medium">+23.1% velocity</p>
+          </div>
+          <div class="p-3 bg-[#f8fafc] rounded border border-[#e4e4e7]">
+            <p class="text-[10px] text-[#71717a] uppercase font-semibold">TimesFM Forecast Horizon</p>
+            <h5 class="text-xl font-bold text-[#09090b] mt-0.5 mono-font">7 Days</h5>
+            <p class="text-[10px] text-[#71717a]">Autoregressive patch projection</p>
+          </div>
+        </div>
+
+        <!-- Interactive TimesFM Forecast Graph & Diagnostics -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+          
+          <!-- Left: Chart & Topic Selector (Col 1-8) -->
+          <div class="lg:col-span-8 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <span class="text-xs text-[#71717a]">Select Topic / Tag:</span>
+                <select id="timesfm-topic-selector" class="bg-[#f8fafc] border border-[#e4e4e7] text-[#09090b] text-xs rounded px-2.5 py-1 focus:outline-none focus:border-[#09090b]">
+                  <!-- Populated dynamically via app.js -->
+                </select>
+              </div>
+              <span class="text-[11px] text-[#71717a] mono-font">Solid: 30D Actual · Dashed: 7D TimesFM</span>
+            </div>
+            <div class="h-64">
+              <canvas id="chart-timesfm-velocity"></canvas>
+            </div>
+          </div>
+
+          <!-- Right: Real-time Velocity Diagnostics Card (Col 9-12) -->
+          <div class="lg:col-span-4 bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7] space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#e4e4e7] pb-2">
+                <span class="text-[10px] uppercase font-bold text-[#71717a]">TimesFM State</span>
+                <span id="timesfm-live-badge" class="px-2 py-0.5 rounded text-xs font-bold bg-[#09090b] text-[#ffffff]">⚡ PEAKING</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-2.5 text-xs mono-font">
+                <div>
+                  <p class="text-[#71717a] text-[10px] uppercase">Search Index</p>
+                  <p id="timesfm-live-index" class="text-lg font-bold text-[#09090b] mt-0.5">0</p>
+                </div>
+                <div>
+                  <p class="text-[#71717a] text-[10px] uppercase">7D Velocity</p>
+                  <p id="timesfm-live-velocity" class="text-lg font-bold text-[#7c3aed] mt-0.5">+0.0%</p>
+                </div>
+                <div>
+                  <p class="text-[#71717a] text-[10px] uppercase">Acceleration (a)</p>
+                  <p id="timesfm-live-accel" class="text-sm font-semibold text-[#09090b] mt-0.5">0.0</p>
+                </div>
+                <div>
+                  <p class="text-[#71717a] text-[10px] uppercase">Burnout Window</p>
+                  <p id="timesfm-live-burnout" class="text-sm font-semibold text-rose-600 mt-0.5">0 Days</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#e4e4e7]">
+              <p class="text-[10px] uppercase font-semibold text-[#71717a] mb-1">Algorithmic Timing Directive:</p>
+              <p id="timesfm-live-verdict" class="text-xs text-[#52525b] leading-relaxed bg-[#ffffff] p-2.5 rounded border border-[#e4e4e7]"></p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TimesFM Master Topics Table -->
+        <div class="overflow-x-auto pt-3 border-t border-[#e4e4e7]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#e4e4e7] text-[#71717a] font-semibold uppercase tracking-wider">
+                <th class="py-2 px-3">Topic / Query</th>
+                <th class="py-2 px-3">Target Hashtag</th>
+                <th class="py-2 px-3">Category</th>
+                <th class="py-2 px-3 text-right">Search Index</th>
+                <th class="py-2 px-3 text-right">7D Velocity</th>
+                <th class="py-2 px-3 text-center">TimesFM Status</th>
+                <th class="py-2 px-3 text-center">Burnout Horizon</th>
+                <th class="py-2 px-3 text-center">Inspect</th>
+              </tr>
+            </thead>
+            <tbody id="timesfm-table-tbody" class="divide-y divide-[#e4e4e7]/70 font-mono">
+              <!-- Dynamically populated via app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Trend Topic Viewership Comparison -->
         <div class="panel-card p-5">
           <div class="flex items-center justify-between mb-3">
             <div>

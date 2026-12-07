@@ -65,6 +65,7 @@
       if (trendsRes.ok && typeof trendsRes.json === 'function') {
         const trendsData = await trendsRes.json();
         state.trends = trendsData.trends || [];
+        state.timesfmTopics = trendsData.timesfm_trend_velocity?.topics || [];
       }
 
       applyFilters();
@@ -1148,6 +1149,138 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       `;
       grid.appendChild(card);
     });
+
+    renderTimesFMVelocity();
+  }
+
+  // Google TimesFM Trend Velocity Forecaster (google-research/timesfm)
+  function renderTimesFMVelocity() {
+    const topics = state.timesfmTopics || [];
+    if (!topics.length) return;
+
+    const selector = document.getElementById('timesfm-topic-selector');
+    const tbody = document.getElementById('timesfm-table-tbody');
+    if (!selector || !tbody) return;
+
+    // 1. Populate Selector once
+    if (selector.children.length === 0) {
+      topics.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = `${t.topic} (${t.hashtag}) - ${t.badge}`;
+        selector.appendChild(opt);
+      });
+      loadTopicIntoTimesFM(topics[0]);
+    }
+
+    // 2. Populate TimesFM Table
+    tbody.innerHTML = '';
+    topics.forEach(t => {
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-[#f4f4f5] transition cursor-pointer';
+      tr.addEventListener('click', () => {
+        selector.value = t.id;
+        loadTopicIntoTimesFM(t);
+        window.scrollTo({ top: document.getElementById('timesfm-topic-selector').offsetTop - 120, behavior: 'smooth' });
+      });
+
+      let badgeClass = 'bg-gray-100 text-[#52525b]';
+      if (t.state === 'PEAKING') badgeClass = 'bg-purple-50 text-purple-700 border border-purple-200';
+      else if (t.state === 'BURNING') badgeClass = 'bg-rose-50 text-rose-700 border border-rose-200';
+      else if (t.state === 'BREAKOUT') badgeClass = 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+
+      const velColor = t.velocity_pct >= 0 ? 'text-[#059669]' : 'text-rose-600';
+
+      tr.innerHTML = `
+        <td class="py-2.5 px-3 font-semibold text-[#09090b]">${escapeHtml(t.topic)}</td>
+        <td class="py-2.5 px-3 text-[#7c3aed] font-medium">${escapeHtml(t.hashtag)}</td>
+        <td class="py-2.5 px-3 text-[#52525b]">${escapeHtml(t.category)}</td>
+        <td class="py-2.5 px-3 text-right font-bold text-[#09090b]">${t.current_index}/100</td>
+        <td class="py-2.5 px-3 text-right font-bold ${velColor}">${t.velocity_pct > 0 ? '+' : ''}${t.velocity_pct}%</td>
+        <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">${t.badge}</span></td>
+        <td class="py-2.5 px-3 text-center font-bold text-[#71717a]">${t.days_to_burnout}d</td>
+        <td class="py-2.5 px-3 text-center"><button class="text-[#09090b] hover:underline font-medium">Inspect ↗</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function loadTopicIntoTimesFM(t) {
+    const badgeEl = document.getElementById('timesfm-live-badge');
+    if (badgeEl) badgeEl.textContent = t.badge;
+    const indexEl = document.getElementById('timesfm-live-index');
+    if (indexEl) indexEl.textContent = `${t.current_index}/100`;
+    
+    const velEl = document.getElementById('timesfm-live-velocity');
+    if (velEl) {
+      velEl.textContent = `${t.velocity_pct > 0 ? '+' : ''}${t.velocity_pct}%`;
+      velEl.className = `text-lg font-bold mt-0.5 ${t.velocity_pct >= 0 ? 'text-[#059669]' : 'text-rose-600'}`;
+    }
+
+    const accelEl = document.getElementById('timesfm-live-accel');
+    if (accelEl) accelEl.textContent = `${t.acceleration > 0 ? '+' : ''}${t.acceleration}`;
+    const burnoutEl = document.getElementById('timesfm-live-burnout');
+    if (burnoutEl) burnoutEl.textContent = `${t.days_to_burnout} Days`;
+    const verdEl = document.getElementById('timesfm-live-verdict');
+    if (verdEl) verdEl.textContent = t.verdict;
+
+    // Render chart
+    const ctx = document.getElementById('chart-timesfm-velocity');
+    if (!ctx) return;
+
+    const allLabels = [...t.dates_historical, ...t.dates_forecast];
+    const histData = [...t.history_30d, ...Array(t.forecast_7d.length).fill(null)];
+    
+    const forecastData = Array(t.history_30d.length - 1).fill(null);
+    forecastData.push(t.history_30d[t.history_30d.length - 1]);
+    t.forecast_7d.forEach(v => forecastData.push(v));
+
+    if (state.charts.timesfm) state.charts.timesfm.destroy();
+    state.charts.timesfm = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: allLabels,
+        datasets: [
+          {
+            label: 'Historical Search Volume (30D Actual)',
+            data: histData,
+            borderColor: '#09090b',
+            backgroundColor: 'rgba(9, 9, 11, 0.04)',
+            borderWidth: 2,
+            pointRadius: 3,
+            pointBackgroundColor: '#ffffff',
+            pointBorderColor: '#09090b',
+            tension: 0.3
+          },
+          {
+            label: 'TimesFM 7D Forecast Horizon',
+            data: forecastData,
+            borderColor: t.state === 'BURNING' ? '#f43f5e' : (t.state === 'PEAKING' ? '#7c3aed' : '#059669'),
+            borderWidth: 2.5,
+            borderDash: [5, 5],
+            pointRadius: 4,
+            pointBackgroundColor: '#ffffff',
+            tension: 0.3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: chartStyles.color, font: chartStyles.font } },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}`
+            }
+          }
+        },
+        scales: {
+          x: { ticks: { color: chartStyles.color, maxRotation: 45, font: { size: 9 } }, grid: chartStyles.grid },
+          y: { min: 0, max: 105, ticks: { color: chartStyles.color }, grid: chartStyles.grid, title: { display: true, text: 'Search Index (0–100)', color: chartStyles.color } }
+        }
+      }
+    });
   }
 
   // Official Meta Instagram SEO Evaluation Engine
@@ -1725,6 +1858,12 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
 
     document.querySelectorAll('.btn-csv-chart').forEach(btn => {
       btn.addEventListener('click', () => exportChartCSV(btn.dataset.type));
+    });
+
+    // TimesFM Topic Selector
+    document.getElementById('timesfm-topic-selector')?.addEventListener('change', (e) => {
+      const t = (state.timesfmTopics || []).find(x => x.id === e.target.value);
+      if (t) loadTopicIntoTimesFM(t);
     });
 
     // SEO Post Selector & Live Audit Recalculate
