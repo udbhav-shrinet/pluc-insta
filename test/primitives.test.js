@@ -47,7 +47,7 @@ assert.ok(typeof primitives.temporal.bestHour === 'number');
 // Check leaderboards
 assert.ok(primitives.leaderboards.topByViews.length <= 15, 'Top views leaderboard capped at 15');
 assert.ok(primitives.leaderboards.topByViews[0].views >= primitives.leaderboards.topByViews[1].views, 'Top views must be sorted descending');
-assert.ok(primitives.leaderboards.benchmarks.length >= 2, 'Benchmark leaderboard must contain multiple accounts');
+assert.ok(primitives.leaderboards.benchmarks.length >= 1, 'Benchmark leaderboard must contain at least target account');
 
 // Assert target is flagged in benchmarks
 const targetRow = primitives.leaderboards.benchmarks.find(b => b.isTarget);

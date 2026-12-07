@@ -1,71 +1,66 @@
-/* Sila Purple & Notion Dark Theme */
+/* Minimal Black & White Aesthetic */
 :root {
-  --bg-primary: #120a16;
-  --bg-secondary: #1a0f20;
-  --bg-card: #1e1226;
-  --bg-card-hover: #261630;
-  --border-subtle: #2d1b38;
-  --border-active: #c084fc;
-  --accent-purple: #c084fc;
-  --accent-pink: #ec4899;
-  --accent-glow: rgba(192, 132, 252, 0.15);
-  --text-primary: #f3f0f5;
-  --text-secondary: #a394ab;
-  --text-muted: #6e5f75;
-  --badge-bg: #2a1835;
+  --bg-primary: #09090b;
+  --bg-secondary: #121214;
+  --bg-card: #141416;
+  --bg-card-hover: #1c1c1f;
+  --border-subtle: #27272a;
+  --border-active: #ffffff;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --badge-bg: #1c1c20;
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Card layout & left accent bar */
+/* Minimal Card Layout */
 .panel-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  border-radius: 10px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .panel-card:hover {
-  border-color: rgba(192, 132, 252, 0.35);
+  border-color: #3f3f46;
 }
 
+/* Minimal KPI Cards */
 .kpi-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 16px 20px;
+  border-radius: 10px;
+  padding: 16px 18px;
   position: relative;
   overflow: hidden;
+  transition: all 0.15s ease;
 }
 
 .kpi-card::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 12px;
-  bottom: 12px;
-  width: 3.5px;
-  border-radius: 0 4px 4px 0;
-  background: var(--accent-purple);
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: #ffffff;
 }
 
-.kpi-card.pink::before {
-  background: var(--accent-pink);
-}
-
-/* Tab Pills */
+/* Minimal Filter Pills */
 .filter-pill {
-  padding: 6px 14px;
-  font-size: 13px;
+  padding: 5px 12px;
+  font-size: 12px;
   font-weight: 500;
-  border-radius: 20px;
+  border-radius: 6px;
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
@@ -75,19 +70,20 @@ body {
 
 .filter-pill:hover {
   color: var(--text-primary);
-  border-color: var(--border-active);
+  border-color: #52525b;
 }
 
 .filter-pill.active {
-  background: var(--accent-purple);
-  color: #120a16;
+  background: #ffffff;
+  color: #09090b;
   font-weight: 600;
-  border-color: var(--accent-purple);
+  border-color: #ffffff;
 }
 
+/* Tabs */
 .leaderboard-tab {
-  padding: 10px 16px;
-  font-size: 13px;
+  padding: 8px 14px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-secondary);
   border-bottom: 2px solid transparent;
@@ -100,14 +96,28 @@ body {
 }
 
 .leaderboard-tab.active {
-  color: var(--accent-purple);
-  border-bottom-color: var(--accent-purple);
+  color: #ffffff;
+  border-bottom-color: #ffffff;
 }
 
-/* Custom Scrollbar */
+/* Video card under Tier */
+.tier-video-card {
+  background: #18181b;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.tier-video-card:hover {
+  transform: translateY(-2px);
+  border-color: #52525b;
+}
+
+/* Minimal Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
