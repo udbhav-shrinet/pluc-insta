@@ -2,7 +2,9 @@
 
 > **In-Depth Instagram Primitive Intelligence, Temporal Matrix & Leaderboards for Pluc.TV (@pluctv)**
 
-Pluc-Insta is a specialized creator analytics and primitive intelligence engine built for **Pluc.TV** (`@pluctv`). It ingests authentic live timeline data directly from Instagram using reverse-engineered API pipelines, Playwright session harvesting, and Instagram Snowflake ID decoders, computing deep statistical primitives, temporal cadences, lexical distributions, and reactive leaderboards.
+🌐 **Live GitHub Pages Dashboard**: [https://udbhav-shrinet.github.io/pluc-insta/](https://udbhav-shrinet.github.io/pluc-insta/)
+
+Pluc-Insta is a specialized creator analytics and primitive intelligence engine built for **Pluc.TV** (`@pluctv`) and its comparative publisher network (19 verified media handles and 2,992 authentic posts). It ingests authentic live timeline data directly from Instagram using reverse-engineered API pipelines, Playwright session harvesting, and Instagram Snowflake ID decoders, computing deep statistical primitives, temporal cadences, lexical distributions, content segmentation, trendability approximation, and reactive leaderboards.
 
 ---
 
