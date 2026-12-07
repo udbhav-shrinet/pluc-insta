@@ -1042,114 +1042,8 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
   }
 
   // Trend Radar View with High-QC Creative Synapse Bridge
+  // Trend Radar View — Exclusively Dedicated to Google TimesFM Search & Hashtag Trend Velocity
   function renderTrendRadar() {
-    const signalsContainer = document.getElementById('trends-signals-container');
-    const grid = document.getElementById('trend-mapped-grid');
-    const trendsCol = document.getElementById('flow-trends-col');
-    const postsCol = document.getElementById('flow-posts-col');
-    const outcomesCol = document.getElementById('flow-outcomes-col');
-    const svgCanvas = document.getElementById('flow-svg-canvas');
-
-    if (!signalsContainer || !grid || !trendsCol || !postsCol || !svgCanvas) return;
-
-    signalsContainer.innerHTML = '';
-    grid.innerHTML = '';
-    trendsCol.innerHTML = '';
-    postsCol.innerHTML = '';
-    outcomesCol.innerHTML = '';
-    svgCanvas.innerHTML = '';
-
-    const trends = state.trends || [];
-    trends.slice(0, 10).forEach(t => {
-      const pill = document.createElement('span');
-      pill.className = 'px-2.5 py-1 rounded bg-[#ffffff] border border-[#e4e4e7] text-xs text-[#09090b] flex items-center space-x-1.5 shadow-sm';
-      pill.innerHTML = `<span class="text-[#7c3aed]">●</span> <span class="font-medium">${escapeHtml(t.title?.slice(0, 42))}</span> <span class="text-[10px] text-[#71717a] font-mono">(${t.source})</span>`;
-      signalsContainer.appendChild(pill);
-    });
-
-    const topTrends = trends.slice(0, 4);
-    const topPosts = [...state.allPosts].sort((a, b) => b.views - a.views).slice(0, 4);
-
-    topTrends.forEach((t, i) => {
-      const node = document.createElement('div');
-      node.className = 'flow-node p-2.5 rounded bg-[#ffffff] border border-[#e4e4e7] text-xs text-[#09090b] shadow-sm';
-      node.id = `trend-node-${i}`;
-      node.innerHTML = `<p class="font-bold truncate">${escapeHtml(t.title?.slice(0, 32))}..</p><span class="text-[9px] text-[#71717a] font-mono">${t.source}</span>`;
-      trendsCol.appendChild(node);
-    });
-
-    topPosts.forEach((p, j) => {
-      const node = document.createElement('div');
-      node.className = 'flow-node p-2.5 rounded bg-[#ffffff] border border-[#e4e4e7] text-xs text-[#09090b] cursor-pointer shadow-sm';
-      node.id = `post-node-${j}`;
-      node.addEventListener('click', () => openModal(p));
-      node.innerHTML = `<p class="font-bold truncate">${escapeHtml(p.title?.slice(0, 32))}..</p><span class="text-[9px] text-[#7c3aed] font-mono font-bold">${formatNum(p.views)} views</span>`;
-      postsCol.appendChild(node);
-
-      const outNode = document.createElement('div');
-      outNode.className = 'p-2 rounded bg-[#f8fafc] border border-[#e4e4e7] text-xs mono-font';
-      const isOutlier = p.views > 18000;
-      outNode.innerHTML = `
-        <p class="text-[#09090b] font-bold">${formatNum(p.views)} views</p>
-        <p class="text-[9px] ${isOutlier ? 'text-rose-600 font-bold' : 'text-[#71717a]'}">${isOutlier ? '★ Outlier Match (+1σ)' : 'Standard Yield'}</p>
-      `;
-      outcomesCol.appendChild(outNode);
-    });
-
-    setTimeout(() => {
-      svgCanvas.innerHTML = '';
-      topTrends.forEach((_, idx) => {
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        const y1 = 35 + (idx * 62);
-        const y2 = 35 + (idx * 62);
-        line.setAttribute('d', `M 0 ${y1} C 60 ${y1}, 60 ${y2}, 140 ${y2}`);
-        line.setAttribute('class', 'flow-line');
-        line.setAttribute('stroke', idx % 2 === 0 ? '#7c3aed' : '#f43f5e');
-        line.setAttribute('stroke-width', '2');
-        line.setAttribute('fill', 'none');
-        svgCanvas.appendChild(line);
-      });
-    }, 50);
-
-    const trendKeywords = trends.map(t => (t.title || '').toLowerCase().split(/[\s,.-]+/)).flat().filter(w => w.length > 4);
-    const keySet = new Set(trendKeywords);
-
-    const scoredPosts = state.allPosts.map(p => {
-      const text = `${p.title || ''} ${p.caption || ''} ${(p.tags || []).join(' ')}`.toLowerCase();
-      let matchCount = 0;
-      keySet.forEach(k => {
-        if (text.includes(k)) matchCount++;
-      });
-      const overlapScore = Math.min(45, matchCount * 15);
-      const erScore = Math.min(30, (p.engagementRate || 0) * 4);
-      const velocityScore = Math.min(25, ((p.viewsPerHour || 10) / 45) * 25);
-      const trendability = Math.min(99, Math.round(overlapScore + erScore + velocityScore + 20));
-      return { ...p, trendabilityScore: Math.max(45, trendability) };
-    }).sort((a, b) => b.trendabilityScore - a.trendabilityScore).slice(0, 15);
-
-    scoredPosts.forEach(p => {
-      const card = document.createElement('div');
-      card.className = 'panel-card p-4 space-y-3 flex flex-col justify-between hover:border-[#09090b] transition cursor-pointer';
-      card.addEventListener('click', () => openModal(p));
-
-      card.innerHTML = `
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs">
-            <span class="text-[#09090b] font-bold">@pluctv</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#f4f4f5] text-[#7c3aed] mono-font">${p.trendabilityScore}% Alignment</span>
-          </div>
-          <h4 class="text-xs font-semibold text-[#09090b] line-clamp-2 leading-snug">${escapeHtml(p.title || p.caption || '')}</h4>
-        </div>
-
-        <div class="pt-3 border-t border-[#e4e4e7] flex items-center justify-between text-xs mono-font">
-          <div><span class="text-[#71717a]">Views:</span> <span class="font-bold text-[#09090b]">${formatNum(p.views)}</span></div>
-          <div><span class="text-[#71717a]">ER:</span> <span class="font-bold text-[#09090b]">${p.engagementRate}%</span></div>
-          <div><span class="text-[#71717a]">Type:</span> <span class="text-[#09090b]">${p.mediaType}</span></div>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-
     renderTimesFMVelocity();
   }
 
@@ -1203,6 +1097,135 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       `;
       tbody.appendChild(tr);
     });
+
+    // 3. Render Deep Analytical TimesFM Charts (Phase, Decay, Demand/Supply)
+    renderTimesFMAnalyticsCharts(topics);
+  }
+
+  function renderTimesFMAnalyticsCharts(topics) {
+    // Chart 1: Phase-Space Plane (Velocity vs Acceleration)
+    const ctxPhase = document.getElementById('chart-timesfm-phase');
+    if (ctxPhase) {
+      const points = topics.map(t => ({
+        x: t.velocity_pct,
+        y: t.acceleration,
+        topic: t.topic,
+        state: t.state
+      }));
+
+      const colors = topics.map(t => t.state === 'BURNING' ? '#f43f5e' : (t.state === 'PEAKING' ? '#7c3aed' : (t.state === 'BREAKOUT' ? '#059669' : '#09090b')));
+
+      if (state.charts.timesfmPhase) state.charts.timesfmPhase.destroy();
+      state.charts.timesfmPhase = new Chart(ctxPhase, {
+        type: 'scatter',
+        data: {
+          datasets: [{
+            label: 'Topics',
+            data: points,
+            backgroundColor: colors,
+            pointRadius: 6,
+            pointHoverRadius: 9
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.raw.topic} (${ctx.raw.state}): Vel ${ctx.raw.x}%, Accel ${ctx.raw.y}`
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: '7D Velocity Vector (%)', color: chartStyles.color }, ticks: { color: chartStyles.color }, grid: chartStyles.grid },
+            y: { title: { display: true, text: 'Acceleration (a)', color: chartStyles.color }, ticks: { color: chartStyles.color }, grid: chartStyles.grid }
+          }
+        }
+      });
+    }
+
+    // Chart 2: Burnout Horizon Countdown
+    const ctxDecay = document.getElementById('chart-timesfm-decay');
+    if (ctxDecay) {
+      const sortedByBurnout = [...topics].sort((a, b) => a.days_to_burnout - b.days_to_burnout);
+      const labels = sortedByBurnout.map(t => t.topic.slice(0, 16));
+      const data = sortedByBurnout.map(t => t.days_to_burnout);
+      const barColors = sortedByBurnout.map(t => t.state === 'BURNING' ? '#f43f5e' : (t.state === 'PEAKING' ? '#7c3aed' : (t.state === 'BREAKOUT' ? '#059669' : '#a1a1aa')));
+
+      if (state.charts.timesfmDecay) state.charts.timesfmDecay.destroy();
+      state.charts.timesfmDecay = new Chart(ctxDecay, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Days to Burnout / Drop-off',
+            data: data,
+            backgroundColor: barColors,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { title: { display: true, text: 'Estimated Days Remaining', color: chartStyles.color }, ticks: { color: chartStyles.color }, grid: chartStyles.grid },
+            y: { ticks: { color: chartStyles.color, font: { size: 9 } }, grid: chartStyles.grid }
+          }
+        }
+      });
+    }
+
+    // Chart 3: Demand vs Supply Alignment
+    const ctxAlign = document.getElementById('chart-timesfm-alignment');
+    if (ctxAlign) {
+      const labels = topics.map(t => t.topic.slice(0, 14));
+      const demandIndices = topics.map(t => t.current_index);
+      
+      // Calculate matching posts count in Pluc catalog for each topic
+      const supplyCounts = topics.map(t => {
+        const key = t.topic.toLowerCase().split(' ')[0];
+        const count = state.allPosts.filter(p => {
+          const text = (p.title + ' ' + p.caption + ' ' + (p.tags||[]).join(' ')).toLowerCase();
+          return text.includes(key);
+        }).length;
+        return Math.min(100, count * 15); // scaled for comparison
+      });
+
+      if (state.charts.timesfmAlign) state.charts.timesfmAlign.destroy();
+      state.charts.timesfmAlign = new Chart(ctxAlign, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Search Demand (0-100)',
+              data: demandIndices,
+              backgroundColor: '#09090b',
+              borderRadius: 3
+            },
+            {
+              label: 'Pluc Supply Coverage',
+              data: supplyCounts,
+              backgroundColor: '#7c3aed',
+              borderRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: chartStyles.color, font: chartStyles.font } } },
+          scales: {
+            x: { ticks: { color: chartStyles.color, font: { size: 9 }, maxRotation: 45 }, grid: chartStyles.grid },
+            y: { ticks: { color: chartStyles.color }, grid: chartStyles.grid }
+          }
+        }
+      });
+    }
   }
 
   function loadTopicIntoTimesFM(t) {
