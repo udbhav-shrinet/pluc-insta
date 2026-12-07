@@ -115,10 +115,16 @@ const server = http.createServer((req, res) => {
   // Static File Serving
   let relativePath = pathname === '/' ? 'index.html' : pathname.replace(/^\//, '');
   let filePath = path.join(PUBLIC_DIR, relativePath);
+  if (!fs.existsSync(filePath)) {
+    filePath = path.join(__dirname, relativePath);
+  }
 
-  // Fallback for data/instagram.json
+  // Fallback for data/instagram.json and data/trends.json
   if (pathname === '/data/instagram.json') {
     filePath = DATA_FILE;
+  }
+  if (pathname === '/data/trends.json') {
+    filePath = path.join(__dirname, 'data', 'trends.json');
   }
 
   if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {

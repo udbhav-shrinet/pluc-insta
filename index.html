@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pluc-Insta — Network Intelligence, Primitives & Trend Radar</title>
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js local + fallback -->
+  <script src="chart.umd.min.js"></script>
+  <script>
+    if (typeof Chart === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"><\/script>');
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; background-color: #120a16; }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen text-[#f3f0f5]">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="border-b border-[#2d1b38] bg-[#160c1c]/95 sticky top-0 z-40 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Brand & Network Identity -->
+      <div class="flex items-center space-x-3.5">
+        <div class="relative">
+          <div class="w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-[#ec4899] to-[#c084fc]">
+            <div class="w-full h-full bg-[#120a16] rounded-full flex items-center justify-center font-bold text-xs text-[#c084fc] overflow-hidden" id="nav-brand-avatar">
+              PLUC
+            </div>
+          </div>
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-[#120a16] rounded-full" title="Authentic Live Store"></span>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-sm font-bold text-white tracking-tight">Pluc-Insta Intelligence</h1>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#2a1835] text-[#c084fc] font-semibold border border-[#3d234d]">v2.0 Network</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800">● 100% Authentic Telemetry</span>
+          </div>
+          <p class="text-[11px] text-[#a394ab]">
+            Pluc.TV & Publisher Network (<span id="stat-total-accounts">19</span> handles · <span id="stat-total-posts">2,992</span> verified posts)
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Views Tabs -->
+      <nav class="flex items-center space-x-1 bg-[#1a0f20] p-1 rounded-xl border border-[#2d1b38]">
+        <button class="nav-view-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#120a16] bg-[#c084fc] transition" data-view="dashboard">
+          📊 Visuals
+        </button>
+        <button class="nav-view-btn px-3 py-1.5 rounded-lg text-xs font-medium text-[#a394ab] hover:text-white transition" data-view="leaderboards">
+          🏆 Leaderboards
+        </button>
+        <button class="nav-view-btn px-3 py-1.5 rounded-lg text-xs font-medium text-[#a394ab] hover:text-white transition" data-view="table">
+          📑 Master Table
+        </button>
+        <button class="nav-view-btn px-3 py-1.5 rounded-lg text-xs font-medium text-[#a394ab] hover:text-white transition" data-view="reports">
+          📈 Reports
+        </button>
+        <button class="nav-view-btn px-3 py-1.5 rounded-lg text-xs font-medium text-[#a394ab] hover:text-white transition" data-view="trends">
+          🔥 Trend Radar
+        </button>
+      </nav>
+
+      <!-- Global Actions -->
+      <div class="flex items-center space-x-2">
+        <button id="btn-export-csv" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-[#1e1226] border border-[#2d1b38] hover:border-[#c084fc] text-[#a394ab] hover:text-white transition">
+          ↓ CSV
+        </button>
+        <button id="btn-export-json" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-[#1e1226] border border-[#2d1b38] hover:border-[#c084fc] text-[#a394ab] hover:text-white transition">
+          ↓ JSON
+        </button>
+        <a href="https://github.com/udbhav-shrinet/pluc-insta" target="_blank" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-[#1e1226] border border-[#2d1b38] hover:border-[#c084fc] text-[#a394ab] hover:text-white transition">
+          GitHub ↗
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Secondary Sticky Global Filter Ribbon -->
+    <div class="border-t border-[#2d1b38]/70 bg-[#120a16]/90 px-4 sm:px-6 lg:px-8 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+        
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Handle Selector Dropdown -->
+          <div class="flex items-center space-x-1.5">
+            <span class="text-[#a394ab] font-medium">Handle:</span>
+            <select id="filter-handle" class="bg-[#1a0f20] border border-[#2d1b38] text-white rounded-lg px-2.5 py-1 focus:outline-none focus:border-[#c084fc]">
+              <option value="all">Entire Network (19 Handles)</option>
+              <option value="pluctv" selected>★ Pluc.TV (@pluctv)</option>
+            </select>
+          </div>
+
+          <!-- Time Window Filter Pills -->
+          <div class="flex items-center bg-[#1a0f20] border border-[#2d1b38] rounded-lg p-0.5 font-medium ml-2">
+            <button class="px-2.5 py-0.5 rounded text-[#a394ab] hover:text-white transition window-btn" data-days="1">Today</button>
+            <button class="px-2.5 py-0.5 rounded text-[#a394ab] hover:text-white transition window-btn" data-days="7">Weekly (7D)</button>
+            <button class="px-2.5 py-0.5 rounded text-[#a394ab] hover:text-white transition window-btn" data-days="30">Monthly (30D)</button>
+            <button class="px-2.5 py-0.5 rounded bg-[#c084fc] text-[#120a16] font-semibold transition window-btn active" data-days="all">All Time</button>
+          </div>
+
+          <!-- Format Pills -->
+          <div class="flex items-center space-x-1 ml-2">
+            <button class="filter-pill active format-pill text-[11px] py-1 px-3" data-format="all">All Formats</button>
+            <button class="filter-pill format-pill text-[11px] py-1 px-3" data-format="reel">Reels</button>
+            <button class="filter-pill format-pill text-[11px] py-1 px-3" data-format="image">Photos</button>
+          </div>
+        </div>
+
+        <!-- Global Search Input -->
+        <div class="relative w-64">
+          <input type="text" id="global-search" placeholder="Search caption, tags, title..." class="w-full bg-[#1a0f20] border border-[#2d1b38] text-white rounded-lg px-3 py-1 pl-7 text-xs focus:outline-none focus:border-[#c084fc] transition">
+          <span class="absolute left-2.5 top-1.5 text-[#a394ab]">🔍</span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- KPI Summary Grid -->
+    <section>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#a394ab]">Tracked Views</p>
+          <h3 class="text-xl font-extrabold text-white mt-1 mono-font" id="kpi-views">0</h3>
+          <p class="text-[11px] text-emerald-400 mt-0.5" id="kpi-views-sub">● Filtered Total</p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#a394ab]">Avg Views / Post</p>
+          <h3 class="text-xl font-extrabold text-white mt-1 mono-font" id="kpi-avg-views">0</h3>
+          <p class="text-[11px] text-[#a394ab] mt-0.5">Per content item</p>
+        </div>
+
+        <div class="kpi-card pink">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#a394ab]">Mean ER</p>
+          <h3 class="text-xl font-extrabold text-[#c084fc] mt-1 mono-font" id="kpi-er">0.00%</h3>
+          <p class="text-[11px] text-[#a394ab] mt-0.5">Median: <span id="kpi-median-er">0.00%</span></p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#a394ab]">Audience / Followers</p>
+          <h3 class="text-xl font-extrabold text-white mt-1 mono-font" id="kpi-followers">0</h3>
+          <p class="text-[11px] text-[#a394ab] mt-0.5" id="kpi-followers-sub">Target profile</p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#a394ab]">Reels Share</p>
+          <h3 class="text-xl font-extrabold text-white mt-1 mono-font" id="kpi-reels-ratio">0%</h3>
+          <p class="text-[11px] text-[#a394ab] mt-0.5"><span id="kpi-reels-count">0</span> Reels / <span id="kpi-photos-count">0</span> Photos</p>
+        </div>
+
+        <div class="kpi-card pink">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#a394ab]">Publish Cadence</p>
+          <h3 class="text-xl font-extrabold text-white mt-1 mono-font" id="kpi-cadence">0.0</h3>
+          <p class="text-[11px] text-[#a394ab] mt-0.5">Posts / day (Peak: <span id="kpi-peak-hour">14:00</span>)</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTENT SEGMENTATION (From Paste #1) -->
+    <section class="panel-card p-5 space-y-3">
+      <div class="flex items-center justify-between border-b border-[#2d1b38] pb-3">
+        <div>
+          <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+            <span class="text-[#c084fc]">▎</span>
+            <span>Content Segmentation</span>
+          </h3>
+          <p class="text-xs text-[#a394ab]">Statistical distribution partitioned by standard deviation (σ) from mean reach & engagement</p>
+        </div>
+        <span class="text-xs px-2 py-0.5 rounded bg-[#2a1835] text-[#c084fc] font-mono">Statistical Primitives</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+        
+        <!-- Tier 1: Viral -->
+        <div class="bg-[#160c1c] p-4 rounded-xl border border-[#2d1b38] relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">Tier 1: Viral</span>
+            <span class="text-xs font-mono font-bold text-[#ec4899]" id="tier1-share">0%</span>
+          </div>
+          <p class="text-[11px] text-[#a394ab] mt-0.5">&gt; +1 σ from mean</p>
+          
+          <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-[#2d1b38]/70 text-xs mono-font">
+            <div>
+              <p class="text-[#a394ab] text-[10px] uppercase">Count</p>
+              <p class="text-base font-bold text-white mt-0.5" id="tier1-count">0</p>
+            </div>
+            <div>
+              <p class="text-[#a394ab] text-[10px] uppercase">Avg Views</p>
+              <p class="text-base font-bold text-[#ec4899] mt-0.5" id="tier1-views">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tier 2: Core -->
+        <div class="bg-[#160c1c] p-4 rounded-xl border border-[#2d1b38] relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">Tier 2: Core</span>
+            <span class="text-xs font-mono font-bold text-[#c084fc]" id="tier2-share">0%</span>
+          </div>
+          <p class="text-[11px] text-[#a394ab] mt-0.5">Within expected bounds</p>
+          
+          <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-[#2d1b38]/70 text-xs mono-font">
+            <div>
+              <p class="text-[#a394ab] text-[10px] uppercase">Count</p>
+              <p class="text-base font-bold text-white mt-0.5" id="tier2-count">0</p>
+            </div>
+            <div>
+              <p class="text-[#a394ab] text-[10px] uppercase">Avg Views</p>
+              <p class="text-base font-bold text-[#c084fc] mt-0.5" id="tier2-views">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tier 3: Hidden Gems -->
+        <div class="bg-[#160c1c] p-4 rounded-xl border border-[#2d1b38] relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">Tier 3: Hidden Gems</span>
+            <span class="text-xs font-mono font-bold text-emerald-400" id="tier3-share">0%</span>
+          </div>
+          <p class="text-[11px] text-[#a394ab] mt-0.5">Low reach, high engagement</p>
+          
+          <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-[#2d1b38]/70 text-xs mono-font">
+            <div>
+              <p class="text-[#a394ab] text-[10px] uppercase">Count</p>
+              <p class="text-base font-bold text-white mt-0.5" id="tier3-count">0</p>
+            </div>
+            <div>
+              <p class="text-[#a394ab] text-[10px] uppercase">Avg Views</p>
+              <p class="text-base font-bold text-emerald-400 mt-0.5" id="tier3-views">0</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIEW 1: DASHBOARD & DEEP VISUALIZATIONS -->
+    <section id="view-dashboard" class="space-y-6">
+      
+      <!-- Primary Charts Row (Network Viewership & Views Share) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        
+        <!-- Network Viewership Trend -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-bold text-white">Network Viewership Trend</h4>
+              <p class="text-xs text-[#a394ab]">Timeline of aggregated views & content velocity</p>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#160c1c] text-[#a394ab] hover:text-white border border-[#2d1b38]" data-chart="chart-timeline">📷 Save</button>
+              <button class="btn-csv-chart text-[10px] px-2 py-0.5 rounded bg-[#160c1c] text-[#a394ab] hover:text-white border border-[#2d1b38]" data-type="timeline">📊 CSV</button>
+            </div>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-timeline"></canvas>
+          </div>
+        </div>
+
+        <!-- Views Share by Handle -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-bold text-white">Views Share by Handle</h4>
+              <p class="text-xs text-[#a394ab]">Market share of captured video & photo impressions</p>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#160c1c] text-[#a394ab] hover:text-white border border-[#2d1b38]" data-chart="chart-share">📷 Save</button>
+              <button class="btn-csv-chart text-[10px] px-2 py-0.5 rounded bg-[#160c1c] text-[#a394ab] hover:text-white border border-[#2d1b38]" data-type="share">📊 CSV</button>
+            </div>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-share"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Secondary Charts Row (Format Distribution & Engagement by Handle) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        
+        <!-- Format Distribution -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-bold text-white">Format Distribution</h4>
+              <p class="text-xs text-[#a394ab]">Reels vs Photos count & view yields across selected scope</p>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#160c1c] text-[#a394ab] hover:text-white border border-[#2d1b38]" data-chart="chart-formats">📷 Save</button>
+            </div>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-formats"></canvas>
+          </div>
+        </div>
+
+        <!-- Engagement by Handle -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-bold text-white">Engagement by Handle</h4>
+              <p class="text-xs text-[#a394ab]">Comparative average engagement rates (%) across publishers</p>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#160c1c] text-[#a394ab] hover:text-white border border-[#2d1b38]" data-chart="chart-engagement">📷 Save</button>
+              <button class="btn-csv-chart text-[10px] px-2 py-0.5 rounded bg-[#160c1c] text-[#a394ab] hover:text-white border border-[#2d1b38]" data-type="engagement">📊 CSV</button>
+            </div>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-engagement"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ADVANCED CHARTS ROW (Paste #2: Title Length, Velocity Matrix, Weekly Seasonality) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+        <!-- Title Length vs Avg Views (Paste #2) -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h4 class="text-sm font-bold text-white">Title Length vs Avg Views</h4>
+              <p class="text-xs text-[#a394ab]">Binned analysis of hook length</p>
+            </div>
+            <div class="flex items-center space-x-1">
+              <button class="btn-save-chart text-[10px] px-1.5 py-0.5 rounded bg-[#160c1c] text-[#a394ab] hover:text-white border border-[#2d1b38]" data-chart="chart-title-length">📷 Save</button>
+              <button class="btn-csv-chart text-[10px] px-1.5 py-0.5 rounded bg-[#160c1c] text-[#a394ab] hover:text-white border border-[#2d1b38]" data-type="title-length">📊 CSV</button>
+            </div>
+          </div>
+          <div class="h-56">
+            <canvas id="chart-title-length"></canvas>
+          </div>
+        </div>
+
+        <!-- Content Velocity Matrix (Paste #2) -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h4 class="text-sm font-bold text-white">Content Velocity Matrix</h4>
+              <p class="text-xs text-[#a394ab]">Views/hr vs Engagement Rate</p>
+            </div>
+            <div class="flex items-center space-x-1">
+              <button class="btn-save-chart text-[10px] px-1.5 py-0.5 rounded bg-[#160c1c] text-[#a394ab] hover:text-white border border-[#2d1b38]" data-chart="chart-velocity-matrix">📷 Save</button>
+              <button class="btn-csv-chart text-[10px] px-1.5 py-0.5 rounded bg-[#160c1c] text-[#a394ab] hover:text-white border border-[#2d1b38]" data-type="velocity-matrix">📊 CSV</button>
+            </div>
+          </div>
+          <div class="h-56">
+            <canvas id="chart-velocity-matrix"></canvas>
+          </div>
+        </div>
+
+        <!-- Weekly Seasonality (Paste #2) -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h4 class="text-sm font-bold text-white">Weekly Seasonality</h4>
+              <p class="text-xs text-[#a394ab]">Avg views by day of week uploaded</p>
+            </div>
+            <div class="flex items-center space-x-1">
+              <button class="btn-save-chart text-[10px] px-1.5 py-0.5 rounded bg-[#160c1c] text-[#a394ab] hover:text-white border border-[#2d1b38]" data-chart="chart-seasonality">📷 Save</button>
+            </div>
+          </div>
+          <div class="h-56">
+            <canvas id="chart-seasonality"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VIEW 2: MULTI-TABBED LEADERBOARDS -->
+    <section id="view-leaderboards" class="panel-card overflow-hidden hidden">
+      <div class="border-b border-[#2d1b38] bg-[#1a0f20] px-4 pt-2 flex flex-wrap gap-2 items-center justify-between">
+        <div class="flex flex-wrap space-x-1" id="leaderboard-tabs">
+          <button class="leaderboard-tab active" data-tab="today">🔥 Today's Top</button>
+          <button class="leaderboard-tab" data-tab="weekly">📅 Weekly Top</button>
+          <button class="leaderboard-tab" data-tab="monthly">🗓 Monthly Top</button>
+          <button class="leaderboard-tab" data-tab="er">⚡ Highest Engagement</button>
+          <button class="leaderboard-tab" data-tab="top-publishers-views">👑 Top Publisher (Views)</button>
+          <button class="leaderboard-tab" data-tab="top-publishers-cadence">⚡ Top Publisher (Cadence)</button>
+        </div>
+        <span class="text-xs text-[#a394ab] py-2">Rankings updated from active authentic dataset</span>
+      </div>
+
+      <div class="p-4 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[#2d1b38] text-[#a394ab] font-semibold uppercase tracking-wider">
+              <th class="py-2.5 px-3 w-12">#</th>
+              <th class="py-2.5 px-3">Handle / Creator</th>
+              <th class="py-2.5 px-3">Title / Hook Snippet</th>
+              <th class="py-2.5 px-3">Published</th>
+              <th class="py-2.5 px-3">Format</th>
+              <th class="py-2.5 px-3 text-right">Views</th>
+              <th class="py-2.5 px-3 text-right">Likes</th>
+              <th class="py-2.5 px-3 text-right">Comments</th>
+              <th class="py-2.5 px-3 text-right">Shares</th>
+              <th class="py-2.5 px-3 text-right">ER %</th>
+              <th class="py-2.5 px-3 text-center">Inspect</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody" class="divide-y divide-[#2d1b38]/60 font-mono">
+            <!-- Dynamically populated via app.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MASTER CONTENT TABLE -->
+    <section id="view-table" class="panel-card overflow-hidden hidden space-y-3 p-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2d1b38] pb-3">
+        <div>
+          <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+            <span class="text-[#c084fc]">▎</span>
+            <span>Master Content Catalog (<span id="table-total-count">0</span> matching posts)</span>
+          </h3>
+          <p class="text-xs text-[#a394ab]">Complete post-level database with multi-facet filters & telemetry</p>
+        </div>
+        
+        <div class="flex items-center space-x-2">
+          <select id="table-sort" class="bg-[#1a0f20] border border-[#2d1b38] text-white rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-[#c084fc]">
+            <option value="newest">Sort: Newest Published</option>
+            <option value="views">Sort: Most Views</option>
+            <option value="er">Sort: Highest ER %</option>
+            <option value="likes">Sort: Most Likes</option>
+            <option value="comments">Sort: Most Comments</option>
+            <option value="shares">Sort: Most Shares</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[#2d1b38] text-[#a394ab] font-semibold uppercase tracking-wider">
+              <th class="py-2.5 px-3">Handle</th>
+              <th class="py-2.5 px-3 max-w-sm">Title / Caption Snippet</th>
+              <th class="py-2.5 px-3">Published Time</th>
+              <th class="py-2.5 px-3">Type</th>
+              <th class="py-2.5 px-3 text-right">Views</th>
+              <th class="py-2.5 px-3 text-right">Likes</th>
+              <th class="py-2.5 px-3 text-right">Comments</th>
+              <th class="py-2.5 px-3 text-right">Shares</th>
+              <th class="py-2.5 px-3 text-right">ER %</th>
+              <th class="py-2.5 px-3 text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody id="master-table-tbody" class="divide-y divide-[#2d1b38]/60 font-mono">
+            <!-- Dynamically populated via app.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="flex items-center justify-between pt-3 text-xs text-[#a394ab]">
+        <span id="table-page-info">Showing 1 to 50</span>
+        <div class="flex space-x-2">
+          <button id="btn-prev-page" class="px-3 py-1 rounded bg-[#1a0f20] border border-[#2d1b38] hover:text-white disabled:opacity-40">Previous</button>
+          <button id="btn-next-page" class="px-3 py-1 rounded bg-[#1a0f20] border border-[#2d1b38] hover:text-white disabled:opacity-40">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: REPORTS & EXECUTIVE INTELLIGENCE -->
+    <section id="view-reports" class="space-y-6 hidden">
+      
+      <!-- Executive Network Stats Card -->
+      <div class="panel-card p-6 space-y-4">
+        <div class="border-b border-[#2d1b38] pb-3">
+          <h3 class="text-base font-bold text-white flex items-center space-x-2">
+            <span class="text-[#c084fc]">▎</span>
+            <span>Executive Network Performance & Aggregates</span>
+          </h3>
+          <p class="text-xs text-[#a394ab]">Total footprint across all 19 media houses and creator channels</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-[#160c1c] p-4 rounded-xl border border-[#2d1b38]">
+            <p class="text-[11px] font-semibold text-[#a394ab] uppercase">Total Network Audience</p>
+            <h4 class="text-2xl font-extrabold text-white mt-1 mono-font" id="report-total-followers">382.4M</h4>
+            <p class="text-[11px] text-emerald-400 mt-0.5">Verified follower reach</p>
+          </div>
+
+          <div class="bg-[#160c1c] p-4 rounded-xl border border-[#2d1b38]">
+            <p class="text-[11px] font-semibold text-[#a394ab] uppercase">Total Tracked Posts</p>
+            <h4 class="text-2xl font-extrabold text-white mt-1 mono-font" id="report-total-posts">2,992</h4>
+            <p class="text-[11px] text-[#a394ab] mt-0.5">Analyzed timeline pieces</p>
+          </div>
+
+          <div class="bg-[#160c1c] p-4 rounded-xl border border-[#2d1b38]">
+            <p class="text-[11px] font-semibold text-[#a394ab] uppercase">Network Views</p>
+            <h4 class="text-2xl font-extrabold text-[#c084fc] mt-1 mono-font" id="report-total-views">35.8M</h4>
+            <p class="text-[11px] text-[#a394ab] mt-0.5">Total video & photo impressions</p>
+          </div>
+
+          <div class="bg-[#160c1c] p-4 rounded-xl border border-[#2d1b38]">
+            <p class="text-[11px] font-semibold text-[#a394ab] uppercase">Mean Network ER</p>
+            <h4 class="text-2xl font-extrabold text-[#ec4899] mt-1 mono-font" id="report-mean-er">1.24%</h4>
+            <p class="text-[11px] text-[#a394ab] mt-0.5">Pluc.TV leads with 4.90%</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Handle Breakdown Matrices (Today, Weekly, Monthly) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Top Handle Based on Views Matrix -->
+        <div class="panel-card p-5 space-y-4">
+          <div class="border-b border-[#2d1b38] pb-3">
+            <h4 class="text-sm font-bold text-white flex items-center space-x-2">
+              <span>👑 Top Publishers Based on Total Views</span>
+            </h4>
+            <p class="text-xs text-[#a394ab]">Segmented by Today, Weekly, and Monthly windows</p>
+          </div>
+
+          <div class="space-y-3" id="reports-views-matrix">
+            <!-- Rendered via app.js -->
+          </div>
+        </div>
+
+        <!-- Top Handle Based on Publish Rate Matrix -->
+        <div class="panel-card p-5 space-y-4">
+          <div class="border-b border-[#2d1b38] pb-3">
+            <h4 class="text-sm font-bold text-white flex items-center space-x-2">
+              <span>⚡ Top Publishers Based on Publish Rate (Cadence)</span>
+            </h4>
+            <p class="text-xs text-[#a394ab]">Posts per day output for Today, Weekly, and Monthly</p>
+          </div>
+
+          <div class="space-y-3" id="reports-cadence-matrix">
+            <!-- Rendered via app.js -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VIEW 5: TREND RADAR & TRENDABILITY APPROXIMATION -->
+    <section id="view-trends" class="space-y-6 hidden">
+      
+      <div class="panel-card p-5 space-y-3">
+        <div class="border-b border-[#2d1b38] pb-3 flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+              <span class="text-[#ec4899]">▎</span>
+              <span>Trend Radar & Trendability Approximation Mapping</span>
+            </h3>
+            <p class="text-xs text-[#a394ab]">Correlating Instagram captions & hashtags with live Google News, Google Trends & Reddit breakout topics</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded bg-[#2a1835] text-[#c084fc] font-mono">NLP & Semantic Matching</span>
+        </div>
+
+        <!-- Active Trends Cloud -->
+        <div class="space-y-2 pt-1">
+          <p class="text-xs font-semibold text-[#a394ab] uppercase tracking-wider">Live Cross-Platform Trending Signals:</p>
+          <div class="flex flex-wrap gap-2" id="trends-signals-container">
+            <!-- Populated via app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Trend-Mapped Posts with Trendability Score -->
+      <div class="panel-card p-5 space-y-4">
+        <div class="border-b border-[#2d1b38] pb-3 flex items-center justify-between">
+          <div>
+            <h4 class="text-sm font-bold text-white">High Trendability Content Index</h4>
+            <p class="text-xs text-[#a394ab]">Posts matching active cultural, environmental, and technological breakout trends</p>
+          </div>
+          <span class="text-xs text-[#a394ab]">Scored 0–100% Trendability</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="trend-mapped-grid">
+          <!-- Populated via app.js -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Post Detail Modal / Drawer -->
+  <div id="post-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="panel-card max-w-2xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto relative">
+      <button id="modal-close" class="absolute top-4 right-4 text-[#a394ab] hover:text-white text-lg font-bold">✕</button>
+      
+      <div class="flex items-center space-x-3">
+        <span id="modal-badge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[#2a1835] text-[#c084fc]">Reel</span>
+        <span id="modal-handle" class="text-xs font-bold text-[#c084fc]">@pluctv</span>
+        <span id="modal-date" class="text-xs text-[#a394ab]">Dec 05, 2026</span>
+        <span id="modal-shortcode" class="text-xs font-mono text-[#a394ab]">/DgkLTDyBmIH</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4">
+        <div class="sm:w-1/3 aspect-square bg-[#160c1c] rounded-lg overflow-hidden flex items-center justify-center border border-[#2d1b38]">
+          <img id="modal-thumb" src="" alt="Post preview" class="w-full h-full object-cover">
+        </div>
+        <div class="sm:w-2/3 space-y-3">
+          <h3 id="modal-title" class="text-base font-bold text-white">Title</h3>
+          <p id="modal-caption" class="text-xs text-[#a394ab] leading-relaxed max-h-40 overflow-y-auto pr-2 bg-[#160c1c] p-3 rounded border border-[#2d1b38] whitespace-pre-wrap"></p>
+        </div>
+      </div>
+
+      <!-- Metrics Breakdown -->
+      <div class="grid grid-cols-5 gap-2 pt-2 border-t border-[#2d1b38] text-center font-mono text-xs">
+        <div class="bg-[#160c1c] p-2 rounded">
+          <p class="text-[#a394ab] text-[10px] uppercase">Views</p>
+          <p id="modal-views" class="font-bold text-white text-sm mt-0.5">0</p>
+        </div>
+        <div class="bg-[#160c1c] p-2 rounded">
+          <p class="text-[#a394ab] text-[10px] uppercase">Likes</p>
+          <p id="modal-likes" class="font-bold text-white text-sm mt-0.5">0</p>
+        </div>
+        <div class="bg-[#160c1c] p-2 rounded">
+          <p class="text-[#a394ab] text-[10px] uppercase">Comments</p>
+          <p id="modal-comments" class="font-bold text-white text-sm mt-0.5">0</p>
+        </div>
+        <div class="bg-[#160c1c] p-2 rounded">
+          <p class="text-[#a394ab] text-[10px] uppercase">Shares</p>
+          <p id="modal-shares" class="font-bold text-white text-sm mt-0.5">0</p>
+        </div>
+        <div class="bg-[#160c1c] p-2 rounded">
+          <p class="text-[#a394ab] text-[10px] uppercase">ER %</p>
+          <p id="modal-er" class="font-bold text-[#c084fc] text-sm mt-0.5">0.00%</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <div id="modal-tags" class="flex flex-wrap gap-1 max-w-sm"></div>
+        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-semibold rounded-lg bg-[#c084fc] text-[#120a16] hover:bg-[#d8b4fe] transition">
+          View on Instagram ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
