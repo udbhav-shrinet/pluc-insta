@@ -4,7 +4,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { computePrimitives, median, standardDeviation } = require('../lib/primitives');
+const { computePrimitives, computeMetaSEOPrimitives, median, standardDeviation } = require('../lib/primitives');
 
 console.log('[*] Running Pluc-Insta primitive calculations unit tests...');
 
@@ -54,5 +54,12 @@ const targetRow = primitives.leaderboards.benchmarks.find(b => b.isTarget);
 assert.ok(targetRow, 'Target account must be present and flagged in benchmarks');
 assert.strictEqual(targetRow.handle, 'pluctv');
 
-console.log(`[✓] All ${10} primitive assertions passed successfully!`);
+// 3. Meta SEO Primitives assertions
+const seoMetrics = computeMetaSEOPrimitives(pluc.posts);
+assert.ok(seoMetrics.overallScore > 0, 'Overall SEO score must be calculated');
+assert.strictEqual(seoMetrics.postAudits.length, pluc.posts.length, 'Every post must receive an SEO audit');
+assert.ok(typeof seoMetrics.compliantTagPercent === 'number');
+assert.ok(typeof seoMetrics.keywordHookPercent === 'number');
+
+console.log(`[✓] All ${14} primitive & Meta SEO assertions passed successfully!`);
 console.log(`[✓] Pluc.TV analyzed: ${primitives.summary.totalPosts} posts | ${primitives.summary.totalViews.toLocaleString()} views | ${primitives.summary.avgER}% avg ER | ${primitives.summary.postsPerDay} posts/day`);

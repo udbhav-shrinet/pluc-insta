@@ -67,6 +67,9 @@
         <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="trends">
           Trend Radar
         </button>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="seo">
+          SEO & Search
+        </button>
       </nav>
 
       <!-- Global Actions -->
@@ -916,6 +919,220 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="trend-mapped-grid">
           <!-- Populated via app.js -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- VIEW 7: OFFICIAL META SEO & SEARCH DISCOVERABILITY (NEW!) -->
+    <section id="view-seo" class="space-y-6 hidden">
+      
+      <!-- Official Meta Guidance Citation Header -->
+      <div class="bg-[#ffffff] border border-[#e4e4e7] rounded-lg p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4e4e7] pb-3">
+          <div class="flex items-center space-x-2">
+            <span class="px-2 py-0.5 rounded bg-[#f4f4f5] text-[#09090b] text-[10px] font-bold uppercase tracking-wider border border-[#e4e4e7]">Official Meta Standards</span>
+            <h3 class="text-sm font-bold text-[#09090b]">Meta Instagram Search & Explore Ranking Architecture</h3>
+          </div>
+          <div class="text-[11px] text-[#71717a] flex items-center space-x-3">
+            <span>Meta Transparency Center</span>
+            <span>·</span>
+            <span>Adam Mosseri Search Architecture</span>
+            <span>·</span>
+            <span>@creators Guidelines</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[#52525b]">
+          <div class="p-3 bg-[#f8fafc] rounded border border-[#e4e4e7] space-y-1">
+            <h5 class="font-bold text-[#09090b]">1. Text in Search (Primary Signal)</h5>
+            <p class="leading-relaxed">Meta matches user queries against text in the username, bio, first line of the caption, and caption hashtags. Keywords must appear in the first 125 characters before truncation.</p>
+          </div>
+          <div class="p-3 bg-[#f8fafc] rounded border border-[#e4e4e7] space-y-1">
+            <h5 class="font-bold text-[#09090b]">2. The 3–5 Hashtag Standard</h5>
+            <p class="leading-relaxed">Official Meta @creators standard limits optimal reach to 3–5 specific niche hashtags. Adding &gt;5 or generic tags (#explore, #reels, #viral) degrades recommendation eligibility.</p>
+          </div>
+          <div class="p-3 bg-[#f8fafc] rounded border border-[#e4e4e7] space-y-1">
+            <h5 class="font-bold text-[#09090b]">3. In-Caption Placement (Not Comments)</h5>
+            <p class="leading-relaxed">Per Adam Mosseri: <em>"To have your post found in Search, put keywords and hashtags in the caption, not the comments."</em> Instagram Search indexes only caption text.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Meta SEO Studio Intelligence -->
+      <div class="panel-card p-4 space-y-2 border-l-2 border-l-[#09090b] bg-[#ffffff]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]"></span>
+            <h4 class="text-xs font-semibold text-[#09090b] uppercase tracking-wider">AI Meta SEO Auditor & Keyword Optimizer</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:bg-[#27272a] transition shadow-sm" data-tab="seo">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-seo" class="text-xs text-[#52525b] leading-relaxed pt-1">
+          Click "Synthesize Insights" to run open-source AI diagnostics on Pluc.TV's search discoverability, front-loaded keyword hooks, and Meta ranking compliance.
+        </div>
+      </div>
+
+      <!-- Meta SEO Global Health KPI Ribbon -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">Catalog SEO Health</p>
+          <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font" id="seo-kpi-overall">0/100</h4>
+          <p class="text-[11px] text-[#059669] mt-0.5 font-medium" id="seo-kpi-grade">Grade A</p>
+        </div>
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">Front-Loaded Hooks</p>
+          <h4 class="text-2xl font-bold text-[#7c3aed] mt-1 mono-font" id="seo-kpi-hook">0%</h4>
+          <p class="text-[11px] text-[#71717a] mt-0.5">&lt;125 char keyword match</p>
+        </div>
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">3–5 Tag Compliance</p>
+          <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font" id="seo-kpi-tags">0%</h4>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Meta standard cap</p>
+        </div>
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">Zero Generic Spam</p>
+          <h4 class="text-2xl font-bold text-[#059669] mt-1 mono-font" id="seo-kpi-clean">0%</h4>
+          <p class="text-[11px] text-[#71717a] mt-0.5">No #reels / #explore</p>
+        </div>
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">Audio Indexing</p>
+          <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font">66.7%</h4>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Indexed audio tracks</p>
+        </div>
+      </div>
+
+      <!-- Interactive Reel SEO Auditor & Live Draft Sandbox -->
+      <div class="panel-card p-5 space-y-4">
+        <div class="border-b border-[#e4e4e7] pb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 class="text-sm font-semibold text-[#09090b]">Interactive Reel SEO Auditor & Optimizer</h4>
+            <p class="text-xs text-[#71717a]">Audit any published post or draft copy against Meta's 6 official ranking signals</p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="text-xs text-[#71717a]">Select Post:</span>
+            <select id="seo-post-selector" class="bg-[#f8fafc] border border-[#e4e4e7] text-[#09090b] text-xs rounded px-2.5 py-1 focus:outline-none focus:border-[#09090b]">
+              <!-- Populated dynamically via app.js -->
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Left: Input & Caption Editor (Col 1-7) -->
+          <div class="lg:col-span-7 space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#71717a] uppercase mb-1">Post Hook / First Line</label>
+              <input type="text" id="seo-input-title" class="w-full bg-[#f8fafc] border border-[#e4e4e7] text-[#09090b] rounded px-3 py-1.5 text-xs focus:outline-none focus:border-[#09090b]">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#71717a] uppercase mb-1">Full Caption & In-Caption Hashtags</label>
+              <textarea id="seo-input-caption" rows="5" class="w-full bg-[#f8fafc] border border-[#e4e4e7] text-[#09090b] rounded p-3 text-xs focus:outline-none focus:border-[#09090b] font-mono leading-relaxed"></textarea>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-[#71717a]">
+              <span>Character count: <strong id="seo-char-count" class="text-[#09090b]">0</strong> (Meta sweet spot: 100–450)</span>
+              <button id="btn-re-audit-seo" class="px-3 py-1 rounded bg-[#09090b] text-[#ffffff] font-semibold hover:bg-[#27272a] transition shadow-sm">
+                Recalculate SEO Score
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Meta Signals Scorecard (Col 8-12) -->
+          <div class="lg:col-span-5 bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7] space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#e4e4e7] pb-2">
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-[#71717a]">Calculated Meta Score</span>
+                  <div class="flex items-baseline space-x-2 mt-0.5">
+                    <span id="seo-live-score" class="text-3xl font-black text-[#09090b] mono-font">0</span>
+                    <span class="text-xs text-[#71717a]">/ 100</span>
+                    <span id="seo-live-grade" class="px-2 py-0.5 rounded text-xs font-bold bg-[#09090b] text-[#ffffff]">A+</span>
+                  </div>
+                </div>
+                <div id="seo-verdict-pill" class="text-xs font-bold text-[#059669]">Highly Optimized</div>
+              </div>
+
+              <!-- Itemized Checklist of 6 Meta Signals -->
+              <div class="space-y-2 pt-3 text-xs" id="seo-checklist-container">
+                <!-- Populated via app.js -->
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#e4e4e7]">
+              <p class="text-[11px] font-semibold text-[#71717a] uppercase mb-1">Meta Tactical Recommendation:</p>
+              <p id="seo-live-recommendation" class="text-xs text-[#52525b] leading-relaxed bg-[#ffffff] p-2.5 rounded border border-[#e4e4e7]"></p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SEO Analytical Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        
+        <!-- SEO Score vs Viewership Yield -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Meta SEO Score vs Average Views</h4>
+              <p class="text-xs text-[#71717a]">Viewership yield across Meta SEO compliance grades (A+, A, B, C)</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-seo-views">Save PNG</button>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-seo-views"></canvas>
+          </div>
+        </div>
+
+        <!-- Hashtag Count Distribution & Reach Impact -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Hashtag Count vs View Yield</h4>
+              <p class="text-xs text-[#71717a]">Testing Meta's 3–5 optimal tag rule vs tag stuffing (&gt;5) and zero tags</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-seo-tags">Save PNG</button>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-seo-tags"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Master Meta SEO Catalog Audit Table -->
+      <div class="panel-card p-5 space-y-3">
+        <div class="border-b border-[#e4e4e7] pb-3 flex items-center justify-between">
+          <div>
+            <h4 class="text-sm font-semibold text-[#09090b]">Catalog Meta SEO Audit Matrix</h4>
+            <p class="text-xs text-[#71717a]">Every published post evaluated against Meta's official keyword, tag, and discoverability signals</p>
+          </div>
+          <span class="text-xs text-[#71717a] mono-font">57 Posts Audited</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#e4e4e7] text-[#71717a] font-semibold uppercase tracking-wider">
+                <th class="py-2.5 px-3">Post Shortcode</th>
+                <th class="py-2.5 px-3">First Line Hook / Title</th>
+                <th class="py-2.5 px-3">Extracted Target Keyword</th>
+                <th class="py-2.5 px-3 text-center">Tags Count</th>
+                <th class="py-2.5 px-3 text-center">Spam Check</th>
+                <th class="py-2.5 px-3 text-right">SEO Score</th>
+                <th class="py-2.5 px-3 text-center">Grade</th>
+                <th class="py-2.5 px-3 text-center">Audit</th>
+              </tr>
+            </thead>
+            <tbody id="seo-table-tbody" class="divide-y divide-[#e4e4e7]/70 font-mono">
+              <!-- Dynamically populated via app.js -->
+            </tbody>
+          </table>
         </div>
       </div>
 

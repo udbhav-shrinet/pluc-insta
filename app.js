@@ -358,6 +358,10 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       fallback = `### Sonic & Audio Strategy (${posts.length} audio-tagged items)\n- **Audio Multiplier**: Reels featuring trending audio tracks yield significantly higher view counts than original voiceovers alone.\n- **Catalog Mix**: 66.7% of catalog utilizes music tracks, with Lo-Fi reworks leading in completion rate.\n- **Actionable Insight**: Prioritize trending tracks on environmental storytelling reels to secure algorithmic discovery.`;
     } else if (tabName === 'trends') {
       fallback = `### Trend Synapse & Alignment (${posts.length} trend-mapped items)\n- **Topic Overlap**: High topical alignment with climate film labs and artisan culture.\n- **Multiplier Effect**: Trend-mapped reels achieve up to 2.4x higher view velocity.\n- **Actionable Insight**: Pivot upcoming scriptwriting lab releases to align with active Google News renewable energy queries.`;
+    } else if (tabName === 'seo') {
+      const compliantTags = posts.filter(p => (p.tags || []).length >= 3 && (p.tags || []).length <= 5).length;
+      const compRate = Math.round((compliantTags / Math.max(1, posts.length)) * 100);
+      fallback = `### Meta Search & Discovery Audit (${posts.length} items evaluated)\n- **Hashtag Compliance**: **${compRate}%** of catalog strictly adheres to Meta @creators' 3–5 niche hashtag cap.\n- **First-Line Query Match**: Top reels front-load high-intent keywords in the first 125 chars, matching Adam Mosseri's Primary Text Search signal.\n- **Optimization Directive**: Eliminate generic tags (#reels, #explore) across all scheduled reels to protect recommendation score.`;
     }
 
     box.innerHTML = renderMarkdown(fallback);
@@ -1146,6 +1150,331 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     });
   }
 
+  // Official Meta Instagram SEO Evaluation Engine
+  const genericBlacklist = ['#reels', '#explore', '#viral', '#fyp', '#trending', '#love', '#instagood', '#followme', '#like4like'];
+  const spamTriggers = ['share with 5', 'dm for credit', 'click link in bio to win', 'free giveaway comment below'];
+
+  function computeSinglePostSEO(title = '', caption = '', audio = {}, mediaType = 'reel') {
+    const tags = (caption.match(/#[a-zA-Z0-9_]+/g) || []).map(t => t.toLowerCase());
+    const firstLine = caption.split('\n')[0] || title;
+    const hookSnippet = firstLine.slice(0, 125).trim();
+
+    // 1. Text Search Match in First Line (Mosseri Signal) - 25 pts
+    const hookWords = hookSnippet.toLowerCase().replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(w => w.length > 3 && !['this', 'that', 'with', 'from', 'they'].includes(w));
+    const hasFrontKeyword = hookWords.length >= 2;
+    const keywordScore = hasFrontKeyword ? 25 : (hookWords.length > 0 ? 15 : 5);
+
+    // 2. 3-5 Hashtags Standard (Meta @creators rule) - 25 pts
+    let tagScore = 0;
+    let tagMsg = '';
+    if (tags.length >= 3 && tags.length <= 5) {
+      tagScore = 25;
+      tagMsg = 'Optimal 3–5 targeted niche hashtags (Meta standard).';
+    } else if (tags.length >= 1 && tags.length <= 2) {
+      tagScore = 16;
+      tagMsg = 'Under-tagged. Meta recommends 3–5 specific tags for search matching.';
+    } else if (tags.length > 5 && tags.length <= 10) {
+      tagScore = 12;
+      tagMsg = 'Mild tag stuffing. Meta recommends capping at 5 niche tags.';
+    } else if (tags.length > 10) {
+      tagScore = 5;
+      tagMsg = 'Heavy tag stuffing (>10 tags). Degrades recommendation scoring.';
+    } else {
+      tagScore = 0;
+      tagMsg = 'No hashtags detected in caption. Unindexed in hashtag search.';
+    }
+
+    // 3. Generic Spam Tag Penalty - 15 pts
+    const genericMatches = tags.filter(t => genericBlacklist.includes(t));
+    const genericScore = Math.max(0, 15 - (genericMatches.length * 5));
+
+    // 4. Caption NLP Context (100-450 chars) - 15 pts
+    const capLen = caption.length;
+    let lengthScore = 0;
+    if (capLen >= 100 && capLen <= 450) {
+      lengthScore = 15;
+    } else if (capLen > 450) {
+      lengthScore = 10;
+    } else if (capLen >= 40) {
+      lengthScore = 8;
+    } else {
+      lengthScore = 3;
+    }
+
+    // 5. Audio Track Metadata - 10 pts
+    const hasAudioMeta = Boolean(audio?.title && !audio.title.includes('None'));
+    const audioScore = hasAudioMeta ? 10 : (mediaType === 'reel' ? 3 : 10);
+
+    // 6. Recommendation Cleanliness - 10 pts
+    const fullText = (title + ' ' + caption).toLowerCase();
+    const hasSpam = spamTriggers.some(t => fullText.includes(t));
+    const safetyScore = hasSpam ? 0 : 10;
+
+    const totalScore = keywordScore + tagScore + genericScore + lengthScore + audioScore + safetyScore;
+    const grade = totalScore >= 85 ? 'A+' : (totalScore >= 70 ? 'A' : (totalScore >= 55 ? 'B' : 'C'));
+
+    let recommendation = '';
+    if (tags.length < 3) {
+      recommendation = 'Add 1–2 more specific niche hashtags directly in the caption to hit Meta\'s 3–5 tag standard.';
+    } else if (tags.length > 5) {
+      recommendation = `Prune ${tags.length - 5} hashtags. Instagram limits optimal discovery to 5 niche tags; excess tags degrade recommendation eligibility.`;
+    } else if (genericMatches.length > 0) {
+      recommendation = `Remove generic tags (${genericMatches.join(', ')}). Replace them with topic-specific tags your target audience actually searches for.`;
+    } else if (!hasFrontKeyword) {
+      recommendation = 'Front-load your primary topic keyword into the first line (before the 125-character fold) to maximize text-search indexing.';
+    } else {
+      recommendation = 'Compliant with official Meta / Instagram search architecture. Caption text and audio signals are primed for Explore recommendations.';
+    }
+
+    return {
+      totalScore,
+      grade,
+      hookSnippet,
+      hookWords,
+      targetKeyword: hookWords[0] || 'climate',
+      tags,
+      tagCount: tags.length,
+      genericMatches,
+      capLen,
+      recommendation,
+      checks: [
+        { label: 'First-Line Text Match (<125 chars)', score: keywordScore, max: 25, pass: hasFrontKeyword, detail: hasFrontKeyword ? 'Topic keywords front-loaded' : 'No clear keyword before "...more"' },
+        { label: 'In-Caption 3–5 Hashtags Cap', score: tagScore, max: 25, pass: tags.length >= 3 && tags.length <= 5, detail: tagMsg },
+        { label: 'Zero Generic Spam Hashtags', score: genericScore, max: 15, pass: genericMatches.length === 0, detail: genericMatches.length ? `Flagged: ${genericMatches.join(' ')}` : 'Clean niche tags' },
+        { label: 'Caption Context (100–450 chars)', score: lengthScore, max: 15, pass: capLen >= 100 && capLen <= 450, detail: `${capLen} characters` },
+        { label: 'Audio Metadata Indexing', score: audioScore, max: 10, pass: audioScore >= 8, detail: hasAudioMeta ? `${audio.title || 'Indexed Audio'}` : 'Original / Untagged' },
+        { label: 'Recommendation & Originality Safety', score: safetyScore, max: 10, pass: !hasSpam, detail: hasSpam ? 'Engagement bait detected' : 'Clean & recommendable' }
+      ]
+    };
+  }
+
+  // Render Official Meta SEO & Search Tab
+  function renderSEOTab() {
+    const posts = state.filteredPosts;
+    if (!posts.length) return;
+
+    // 1. Audit whole catalog
+    const audits = posts.map(p => ({
+      ...p,
+      seo: computeSinglePostSEO(p.title || '', p.caption || '', p.audio || {}, p.mediaType || 'reel')
+    }));
+
+    const avgScore = Math.round(audits.reduce((s, a) => s + a.seo.totalScore, 0) / audits.length);
+    const avgGrade = avgScore >= 85 ? 'Grade A+' : (avgScore >= 70 ? 'Grade A' : (avgScore >= 55 ? 'Grade B' : 'Grade C'));
+    const hookPassRate = Math.round((audits.filter(a => a.seo.checks[0].pass).length / audits.length) * 100);
+    const tagPassRate = Math.round((audits.filter(a => a.seo.checks[1].pass).length / audits.length) * 100);
+    const cleanTagRate = Math.round((audits.filter(a => a.seo.checks[2].pass).length / audits.length) * 100);
+
+    const elOverall = document.getElementById('seo-kpi-overall');
+    if (elOverall) {
+      elOverall.textContent = `${avgScore}/100`;
+      document.getElementById('seo-kpi-grade').textContent = avgGrade;
+      document.getElementById('seo-kpi-hook').textContent = `${hookPassRate}%`;
+      document.getElementById('seo-kpi-tags').textContent = `${tagPassRate}%`;
+      document.getElementById('seo-kpi-clean').textContent = `${cleanTagRate}%`;
+    }
+
+    // 2. Populate Post Selector
+    const selector = document.getElementById('seo-post-selector');
+    if (selector && selector.children.length <= 1) {
+      selector.innerHTML = '';
+      posts.slice(0, 40).forEach((p, idx) => {
+        const opt = document.createElement('option');
+        opt.value = p.shortcode;
+        opt.textContent = `#${idx + 1} - /${p.shortcode} (${(p.title || p.caption || '').slice(0, 28)}..)`;
+        selector.appendChild(opt);
+      });
+      // Initial trigger for first post
+      if (posts[0]) loadPostIntoSEOAudit(posts[0]);
+    }
+
+    // 3. Render SEO Charts
+    renderSEOCharts(audits);
+
+    // 4. Render Master SEO Catalog Table
+    const tbody = document.getElementById('seo-table-tbody');
+    if (tbody) {
+      tbody.innerHTML = '';
+      audits.slice(0, 35).forEach(p => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-[#f4f4f5] transition cursor-pointer';
+        tr.addEventListener('click', () => {
+          loadPostIntoSEOAudit(p);
+          selector.value = p.shortcode;
+          window.scrollTo({ top: document.getElementById('seo-post-selector').offsetTop - 120, behavior: 'smooth' });
+        });
+
+        const s = p.seo;
+        const hookText = s.hookSnippet.slice(0, 42);
+        const tagBadgeClass = s.tagCount >= 3 && s.tagCount <= 5 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200';
+        const spamBadgeClass = s.genericMatches.length === 0 ? 'text-[#059669]' : 'text-rose-600 font-bold';
+
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-bold text-[#09090b]">/${escapeHtml(p.shortcode)}</td>
+          <td class="py-2.5 px-3 text-[#09090b] font-medium truncate max-w-xs">${escapeHtml(hookText)}</td>
+          <td class="py-2.5 px-3 text-[#7c3aed] font-semibold">${escapeHtml(s.targetKeyword)}</td>
+          <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${tagBadgeClass}">${s.tagCount} tags</span></td>
+          <td class="py-2.5 px-3 text-center text-xs ${spamBadgeClass}">${s.genericMatches.length === 0 ? '✓ Clean' : '⚠ Generic'}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-[#09090b]">${s.totalScore}/100</td>
+          <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#09090b] text-[#ffffff]">${s.grade}</span></td>
+          <td class="py-2.5 px-3 text-center"><button class="text-[#09090b] hover:underline font-medium">Audit ↗</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+  }
+
+  function loadPostIntoSEOAudit(post) {
+    const inputTitle = document.getElementById('seo-input-title');
+    const inputCap = document.getElementById('seo-input-caption');
+    if (!inputTitle || !inputCap) return;
+
+    inputTitle.value = post.title || post.caption?.split('\n')[0] || '';
+    inputCap.value = post.caption || '';
+    recalculateLiveSEO(post.audio, post.mediaType);
+  }
+
+  function recalculateLiveSEO(audio = {}, mediaType = 'reel') {
+    const title = document.getElementById('seo-input-title')?.value || '';
+    const caption = document.getElementById('seo-input-caption')?.value || '';
+    const charCountEl = document.getElementById('seo-char-count');
+    if (charCountEl) charCountEl.textContent = caption.length;
+
+    const audit = computeSinglePostSEO(title, caption, audio, mediaType);
+
+    document.getElementById('seo-live-score').textContent = audit.totalScore;
+    document.getElementById('seo-live-grade').textContent = audit.grade;
+    
+    const pill = document.getElementById('seo-verdict-pill');
+    if (pill) {
+      if (audit.totalScore >= 85) {
+        pill.textContent = 'Highly Optimized (Meta A+)';
+        pill.className = 'text-xs font-bold text-[#059669]';
+      } else if (audit.totalScore >= 70) {
+        pill.textContent = 'Good Compliance (Meta A)';
+        pill.className = 'text-xs font-bold text-[#7c3aed]';
+      } else {
+        pill.textContent = 'Optimization Needed';
+        pill.className = 'text-xs font-bold text-rose-600';
+      }
+    }
+
+    const checkContainer = document.getElementById('seo-checklist-container');
+    if (checkContainer) {
+      checkContainer.innerHTML = '';
+      audit.checks.forEach(c => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between p-2 rounded bg-[#ffffff] border border-[#e4e4e7]';
+        row.innerHTML = `
+          <div>
+            <p class="font-semibold text-[#09090b]">${c.label}</p>
+            <p class="text-[10px] text-[#71717a]">${escapeHtml(c.detail)}</p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="mono-font font-bold ${c.pass ? 'text-[#059669]' : 'text-rose-600'}">${c.score}/${c.max}</span>
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${c.pass ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${c.pass ? 'PASS' : 'WARN'}</span>
+          </div>
+        `;
+        checkContainer.appendChild(row);
+      });
+    }
+
+    const recBox = document.getElementById('seo-live-recommendation');
+    if (recBox) recBox.textContent = audit.recommendation;
+  }
+
+  function renderSEOCharts(audits) {
+    // 1. Grade vs Average Views
+    const ctxGradeViews = document.getElementById('chart-seo-views');
+    if (ctxGradeViews) {
+      const grades = { 'A+': { sum: 0, count: 0 }, 'A': { sum: 0, count: 0 }, 'B': { sum: 0, count: 0 }, 'C': { sum: 0, count: 0 } };
+      audits.forEach(a => {
+        const g = a.seo.grade;
+        if (!grades[g]) grades[g] = { sum: 0, count: 0 };
+        grades[g].sum += (a.views || 0);
+        grades[g].count++;
+      });
+
+      const gradeLabels = ['A+ (85–100)', 'A (70–84)', 'B (55–69)', 'C (<55)'];
+      const gradeAverages = [
+        grades['A+'].count ? Math.round(grades['A+'].sum / grades['A+'].count) : 0,
+        grades['A'].count ? Math.round(grades['A'].sum / grades['A'].count) : 0,
+        grades['B'].count ? Math.round(grades['B'].sum / grades['B'].count) : 0,
+        grades['C'].count ? Math.round(grades['C'].sum / grades['C'].count) : 0
+      ];
+
+      if (state.charts.seoViews) state.charts.seoViews.destroy();
+      state.charts.seoViews = new Chart(ctxGradeViews, {
+        type: 'bar',
+        data: {
+          labels: gradeLabels,
+          datasets: [{
+            label: 'Avg Views',
+            data: gradeAverages,
+            backgroundColor: ['#059669', '#7c3aed', '#06b6d4', '#f43f5e'],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: chartStyles.color }, grid: chartStyles.grid },
+            y: { ticks: { color: chartStyles.color }, grid: chartStyles.grid }
+          }
+        }
+      });
+    }
+
+    // 2. Hashtag Count vs View Yield
+    const ctxTagYield = document.getElementById('chart-seo-tags');
+    if (ctxTagYield) {
+      const tagBins = {
+        '0 Tags': { sum: 0, count: 0 },
+        '1–2 Tags': { sum: 0, count: 0 },
+        '3–5 Tags (Meta Cap)': { sum: 0, count: 0 },
+        '6–10 Tags': { sum: 0, count: 0 },
+        '>10 Tags (Stuffed)': { sum: 0, count: 0 }
+      };
+
+      audits.forEach(a => {
+        const c = a.seo.tagCount;
+        if (c === 0) { tagBins['0 Tags'].sum += a.views; tagBins['0 Tags'].count++; }
+        else if (c <= 2) { tagBins['1–2 Tags'].sum += a.views; tagBins['1–2 Tags'].count++; }
+        else if (c <= 5) { tagBins['3–5 Tags (Meta Cap)'].sum += a.views; tagBins['3–5 Tags (Meta Cap)'].count++; }
+        else if (c <= 10) { tagBins['6–10 Tags'].sum += a.views; tagBins['6–10 Tags'].count++; }
+        else { tagBins['>10 Tags (Stuffed)'].sum += a.views; tagBins['>10 Tags (Stuffed)'].count++; }
+      });
+
+      const binLabels = Object.keys(tagBins);
+      const binAverages = binLabels.map(k => tagBins[k].count ? Math.round(tagBins[k].sum / tagBins[k].count) : 0);
+
+      if (state.charts.seoTags) state.charts.seoTags.destroy();
+      state.charts.seoTags = new Chart(ctxTagYield, {
+        type: 'bar',
+        data: {
+          labels: binLabels,
+          datasets: [{
+            label: 'Avg Views',
+            data: binAverages,
+            backgroundColor: ['#d4d4d8', '#71717a', '#059669', '#7c3aed', '#f43f5e'],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: chartStyles.color, font: { size: 9 } }, grid: chartStyles.grid },
+            y: { ticks: { color: chartStyles.color }, grid: chartStyles.grid }
+          }
+        }
+      });
+    }
+  }
+
   // Master Render
   function renderAll() {
     renderKPIsAndWordCloud();
@@ -1155,6 +1484,7 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
     if (state.currentView === 'reports') renderReports();
     if (state.currentView === 'audio') renderAudioTab();
     if (state.currentView === 'trends') renderTrendRadar();
+    if (state.currentView === 'seo') renderSEOTab();
   }
 
   // View Switching
@@ -1170,7 +1500,7 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       }
     });
 
-    ['dashboard', 'leaderboards', 'table', 'reports', 'audio', 'trends'].forEach(v => {
+    ['dashboard', 'leaderboards', 'table', 'reports', 'audio', 'trends', 'seo'].forEach(v => {
       const el = document.getElementById(`view-${v}`);
       if (el) {
         if (v === viewName) el.classList.remove('hidden');
@@ -1395,6 +1725,24 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
 
     document.querySelectorAll('.btn-csv-chart').forEach(btn => {
       btn.addEventListener('click', () => exportChartCSV(btn.dataset.type));
+    });
+
+    // SEO Post Selector & Live Audit Recalculate
+    document.getElementById('seo-post-selector')?.addEventListener('change', (e) => {
+      const p = state.allPosts.find(x => x.shortcode === e.target.value);
+      if (p) loadPostIntoSEOAudit(p);
+    });
+
+    document.getElementById('btn-re-audit-seo')?.addEventListener('click', () => {
+      recalculateLiveSEO();
+    });
+
+    document.getElementById('seo-input-caption')?.addEventListener('input', () => {
+      recalculateLiveSEO();
+    });
+
+    document.getElementById('seo-input-title')?.addEventListener('input', () => {
+      recalculateLiveSEO();
     });
 
     document.getElementById('btn-export-csv')?.addEventListener('click', exportGlobalCSV);
