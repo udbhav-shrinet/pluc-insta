@@ -1,0 +1,22 @@
+{
+  "name": "pluc-insta",
+  "version": "1.0.0",
+  "description": "Instagram Primitive Intelligence & Leaderboards for Pluc.TV",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/primitives.test.js",
+    "harvest": "python3 scripts/fetch_pluc_instagram.py 45",
+    "analyze": "python3 scripts/analyze_primitives.py --handle pluctv"
+  },
+  "keywords": [
+    "instagram",
+    "primitives",
+    "analytics",
+    "leaderboard",
+    "pluctv",
+    "reverse-api"
+  ],
+  "author": "Udbhav Shrinet",
+  "license": "MIT"
+}
