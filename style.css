@@ -1,15 +1,15 @@
-/* Minimal Black & White Aesthetic */
+/* Minimal Crisp White Background Aesthetic */
 :root {
-  --bg-primary: #09090b;
-  --bg-secondary: #121214;
-  --bg-card: #141416;
-  --bg-card-hover: #1c1c1f;
-  --border-subtle: #27272a;
-  --border-active: #ffffff;
-  --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
+  --bg-primary: #fcfcfd;
+  --bg-secondary: #f4f4f5;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --border-subtle: #e4e4e7;
+  --border-active: #09090b;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
   --text-muted: #71717a;
-  --badge-bg: #1c1c20;
+  --badge-bg: #f4f4f5;
 }
 
 body {
@@ -26,11 +26,13 @@ body {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .panel-card:hover {
-  border-color: #3f3f46;
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 /* Minimal KPI Cards */
@@ -41,7 +43,7 @@ body {
   padding: 16px 18px;
   position: relative;
   overflow: hidden;
-  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
 .kpi-card::before {
@@ -52,7 +54,7 @@ body {
   bottom: 14px;
   width: 3px;
   border-radius: 0 2px 2px 0;
-  background: #ffffff;
+  background: #09090b;
 }
 
 /* Minimal Filter Pills */
@@ -70,14 +72,14 @@ body {
 
 .filter-pill:hover {
   color: var(--text-primary);
-  border-color: #52525b;
+  border-color: #a1a1aa;
 }
 
 .filter-pill.active {
-  background: #ffffff;
-  color: #09090b;
+  background: #09090b;
+  color: #ffffff;
   font-weight: 600;
-  border-color: #ffffff;
+  border-color: #09090b;
 }
 
 /* Tabs */
@@ -96,13 +98,13 @@ body {
 }
 
 .leaderboard-tab.active {
-  color: #ffffff;
-  border-bottom-color: #ffffff;
+  color: #09090b;
+  border-bottom-color: #09090b;
 }
 
 /* Video card under Tier */
 .tier-video-card {
-  background: #18181b;
+  background: #ffffff;
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
   overflow: hidden;
@@ -111,7 +113,7 @@ body {
 
 .tier-video-card:hover {
   transform: translateY(-2px);
-  border-color: #52525b;
+  border-color: #09090b;
 }
 
 /* Sortable Table Headers */
@@ -122,11 +124,11 @@ th.sortable-th {
 }
 
 th.sortable-th:hover {
-  color: #ffffff;
+  color: #09090b;
 }
 
 th.sortable-th.active-sort {
-  color: #ffffff;
+  color: #09090b;
 }
 
 /* Word Cloud Capsule */
@@ -135,7 +137,7 @@ th.sortable-th.active-sort {
   align-items: center;
   padding: 4px 10px;
   border-radius: 9999px;
-  background: #18181b;
+  background: #f4f4f5;
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   cursor: pointer;
@@ -144,16 +146,16 @@ th.sortable-th.active-sort {
 }
 
 .word-cloud-tag:hover {
-  background: #27272a;
-  color: #ffffff;
-  border-color: #52525b;
+  background: #e4e4e7;
+  color: #09090b;
+  border-color: #a1a1aa;
   transform: scale(1.04);
 }
 
 .word-cloud-tag.active {
-  background: #ffffff;
-  color: #09090b;
-  border-color: #ffffff;
+  background: #09090b;
+  color: #ffffff;
+  border-color: #09090b;
   font-weight: 600;
 }
 
@@ -174,7 +176,7 @@ th.sortable-th.active-sort {
 }
 .flow-node:hover {
   transform: translateY(-2px);
-  border-color: #ffffff;
+  border-color: #09090b;
 }
 
 /* Minimal Scrollbars */
@@ -183,12 +185,12 @@ th.sortable-th.active-sort {
   height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: #f4f4f5;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
+  background: #d4d4d8;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: #a1a1aa;
 }
