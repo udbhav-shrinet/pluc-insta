@@ -12,6 +12,8 @@
     filteredPosts: [],
     trends: [],
     selectedWindow: 'all',
+    customStartDate: null,
+    customEndDate: null,
     selectedFormat: 'all',
     selectedAudio: 'all',
     selectedTag: null,
@@ -55,11 +57,27 @@
       if (instaRes.ok) {
         const instaData = await instaRes.json();
         const plucAcc = instaData.accounts?.pluctv || Object.values(instaData.accounts || {})[0] || {};
-        state.allPosts = (plucAcc.posts || []).map(p => ({
-          ...p,
-          handle: 'pluctv',
-          author: 'Pluc.TV'
-        }));
+        state.allPosts = (plucAcc.posts || []).map(p => {
+          let ts = p.timestamp;
+          if (!ts && p.publishedAt) ts = new Date(p.publishedAt).getTime();
+          if (typeof ts === 'string') ts = parseInt(ts, 10);
+          if (ts && ts < 10000000000) ts = ts * 1000;
+          if (!ts || isNaN(ts)) ts = Date.now();
+
+          const dt = new Date(ts);
+          const dateStr = p.dateStr || dt.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+          const timeStr = p.timeStr || dt.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+          return {
+            ...p,
+            timestamp: ts,
+            publishedAt: p.publishedAt || dt.toISOString(),
+            dateStr: dateStr,
+            timeStr: timeStr,
+            handle: 'pluctv',
+            author: 'Pluc.TV'
+          };
+        });
       }
 
       if (trendsRes.ok && typeof trendsRes.json === 'function') {
@@ -79,10 +97,39 @@
     let posts = [...state.allPosts];
     const now = Date.now();
 
-    if (state.selectedWindow !== 'all') {
+    if (state.selectedWindow === 'today') {
+      const startOfToday = new Date();
+      startOfToday.setHours(0, 0, 0, 0);
+      posts = posts.filter(p => (p.timestamp || 0) >= startOfToday.getTime());
+    } else if (state.selectedWindow === 'week') {
+      const nowD = new Date();
+      const day = nowD.getDay();
+      const diff = (day + 6) % 7;
+      const weekStart = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() - diff);
+      weekStart.setHours(0, 0, 0, 0);
+      posts = posts.filter(p => (p.timestamp || 0) >= weekStart.getTime());
+    } else if (state.selectedWindow === 'month') {
+      const nowD = new Date();
+      const monthStart = new Date(nowD.getFullYear(), nowD.getMonth(), 1);
+      monthStart.setHours(0, 0, 0, 0);
+      posts = posts.filter(p => (p.timestamp || 0) >= monthStart.getTime());
+    } else if (state.selectedWindow === 'custom') {
+      if (state.customStartDate) {
+        const s = new Date(state.customStartDate);
+        s.setHours(0, 0, 0, 0);
+        posts = posts.filter(p => (p.timestamp || 0) >= s.getTime());
+      }
+      if (state.customEndDate) {
+        const e = new Date(state.customEndDate);
+        e.setHours(23, 59, 59, 999);
+        posts = posts.filter(p => (p.timestamp || 0) <= e.getTime());
+      }
+    } else if (state.selectedWindow !== 'all') {
       const days = parseInt(state.selectedWindow, 10);
-      const cutoff = now - (days * 86400 * 1000);
-      posts = posts.filter(p => (p.timestamp || 0) >= cutoff);
+      if (!isNaN(days)) {
+        const cutoff = now - (days * 86400 * 1000);
+        posts = posts.filter(p => (p.timestamp || 0) >= cutoff);
+      }
     }
 
     if (state.selectedFormat !== 'all') {
@@ -1002,6 +1049,11 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
 
     const vContainer = document.getElementById('reports-views-matrix');
     if (vContainer) {
+      const sortedByTime = [...posts].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+      const totalSpanDays = sortedByTime.length > 1
+        ? Math.max(1, Math.round(((sortedByTime[sortedByTime.length - 1].timestamp || Date.now()) - (sortedByTime[0].timestamp || Date.now())) / (86400 * 1000)))
+        : 1;
+
       vContainer.innerHTML = `
         <div class="flex items-center justify-between p-3 rounded bg-[#f8fafc] border border-[#e4e4e7]">
           <div><p class="text-[10px] text-[#71717a] uppercase font-semibold">Weekly Views (Last 7 Days)</p><p class="text-xs text-[#09090b] font-medium">${weekPosts.length} posts published</p></div>
@@ -1012,7 +1064,7 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
           <span class="text-sm font-bold text-[#09090b] mono-font">${formatNum(monthViews)} views</span>
         </div>
         <div class="flex items-center justify-between p-3 rounded bg-[#f8fafc] border border-[#e4e4e7]">
-          <div><p class="text-[10px] text-[#71717a] uppercase font-semibold">All Time Views (58 Days)</p><p class="text-xs text-[#09090b] font-medium">${posts.length} posts published</p></div>
+          <div><p class="text-[10px] text-[#71717a] uppercase font-semibold">All Time Views (${totalSpanDays} Days)</p><p class="text-xs text-[#09090b] font-medium">${posts.length} posts published</p></div>
           <span class="text-sm font-bold text-[#09090b] mono-font">${formatNum(allViews)} views</span>
         </div>
       `;
@@ -1020,9 +1072,13 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
 
     const cContainer = document.getElementById('reports-cadence-matrix');
     if (cContainer) {
+      const sortedByTime = [...posts].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+      const totalSpanDays = sortedByTime.length > 1
+        ? Math.max(1, Math.round(((sortedByTime[sortedByTime.length - 1].timestamp || Date.now()) - (sortedByTime[0].timestamp || Date.now())) / (86400 * 1000)))
+        : 1;
       const weekCadence = (weekPosts.length / 7).toFixed(2);
       const monthCadence = (monthPosts.length / 30).toFixed(2);
-      const allCadence = (posts.length / 58).toFixed(2);
+      const allCadence = (posts.length / totalSpanDays).toFixed(2);
 
       cContainer.innerHTML = `
         <div class="flex items-center justify-between p-3 rounded bg-[#f8fafc] border border-[#e4e4e7]">
@@ -1786,11 +1842,29 @@ Provide a sharp, high-signal, highly distinct analytical summary specifically ta
       btn.addEventListener('click', () => {
         document.querySelectorAll('.window-btn').forEach(b => b.classList.remove('active', 'bg-[#09090b]', 'text-[#ffffff]', 'font-semibold'));
         btn.classList.add('active', 'bg-[#09090b]', 'text-[#ffffff]', 'font-semibold');
-        state.selectedWindow = btn.dataset.days;
+        const win = btn.dataset.window || btn.dataset.days;
+        state.selectedWindow = win;
+        const customContainer = document.getElementById('custom-date-container');
+        if (customContainer) {
+          if (win === 'custom') customContainer.classList.remove('hidden');
+          else customContainer.classList.add('hidden');
+        }
         applyFilters();
         renderAll();
       });
     });
+
+    const btnApplyCustom = document.getElementById('btn-apply-custom-date');
+    if (btnApplyCustom) {
+      btnApplyCustom.addEventListener('click', () => {
+        const startInput = document.getElementById('custom-date-start');
+        const endInput = document.getElementById('custom-date-end');
+        state.customStartDate = startInput?.value || null;
+        state.customEndDate = endInput?.value || null;
+        applyFilters();
+        renderAll();
+      });
+    }
 
     document.querySelectorAll('.format-pill').forEach(btn => {
       btn.addEventListener('click', () => {

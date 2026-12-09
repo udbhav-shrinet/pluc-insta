@@ -94,10 +94,20 @@
         <div class="flex flex-wrap items-center gap-2">
           <!-- Time Window Filter Pills -->
           <div class="flex items-center bg-[#ffffff] border border-[#e4e4e7] rounded p-0.5 font-medium shadow-sm">
-            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-days="7">7 Days</button>
-            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-days="14">14 Days</button>
-            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-days="30">30 Days</button>
-            <button class="px-2.5 py-0.5 rounded bg-[#09090b] text-[#ffffff] font-semibold transition window-btn active" data-days="all">All (58 Days)</button>
+            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-window="today">Today</button>
+            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-window="week">This Week</button>
+            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-window="month">This Month</button>
+            <button class="px-2.5 py-0.5 rounded bg-[#09090b] text-[#ffffff] font-semibold transition window-btn active" data-window="all">All Time</button>
+            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-window="custom">Custom</button>
+          </div>
+
+          <!-- Custom Date Range Picker -->
+          <div id="custom-date-container" class="hidden flex items-center space-x-1.5 bg-[#ffffff] border border-[#e4e4e7] rounded px-2 py-0.5 shadow-sm text-xs">
+            <span class="text-[#71717a] text-[11px] font-medium">From:</span>
+            <input type="date" id="custom-date-start" class="px-1.5 py-0.5 text-[11px] rounded border border-[#e4e4e7] text-[#09090b] focus:outline-none focus:border-[#09090b]">
+            <span class="text-[#71717a] text-[11px] font-medium">To:</span>
+            <input type="date" id="custom-date-end" class="px-1.5 py-0.5 text-[11px] rounded border border-[#e4e4e7] text-[#09090b] focus:outline-none focus:border-[#09090b]">
+            <button id="btn-apply-custom-date" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:opacity-90 transition">Apply</button>
           </div>
 
           <!-- Format Pills -->
