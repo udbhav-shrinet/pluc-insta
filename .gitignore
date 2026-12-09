@@ -5,3 +5,4 @@ node_modules
 *.log
 .vercel
 /tmp
+__pycache__/
